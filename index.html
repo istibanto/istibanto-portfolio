@@ -272,3 +272,20 @@ let visible = [], idx = 0, opener = null;
 function show(){ const it = visible[idx], im = it.querySelector('img'); lbi.src = im.src; lbi.alt = im.alt;
   lbc.textContent = it.querySelector('.cap').textContent + '  /  ' + it.dataset.cat; }
 function open(el){ visible = [...grid.querySelectorAll('.item:not([hidden])')]; idx = visible.indexOf(el); opener = el; show();
+  lbEl.style.display = 'flex'; document.body.style.overflow = 'hidden'; document.getElementById('lbx').focus(); }
+function close(){ lbEl.style.display = 'none'; document.body.style.overflow = ''; if (opener) opener.focus(); }
+function step(d){ idx = (idx + d + visible.length) % visible.length; show(); }
+document.getElementById('lbx').onclick = close;
+document.getElementById('lbp').onclick = () => step(-1);
+document.getElementById('lbn').onclick = () => step(1);
+lbEl.addEventListener('click', e => { if (e.target === lbEl) close(); });
+document.addEventListener('keydown', e => {
+  if (lbEl.style.display !== 'flex') return;
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
+
+</script>
+</body>
+</html>
