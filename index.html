@@ -66,16 +66,15 @@ nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
 .chip{background:none;border:0;cursor:pointer;font:800 clamp(22px,4vw,40px) var(--display);letter-spacing:-.02em;color:#6b7280;padding:4px 0;min-height:44px}
 .chip:hover{color:var(--text)}
 .chip[aria-pressed="true"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
-.grid{column-count:3;column-gap:12px;width:50%;margin:0 auto}
-.item{display:block;break-inside:avoid;border:0;background:none;padding:0;width:100%;margin:0 0 12px;text-align:left;cursor:zoom-in;color:inherit}
-.item .ph{width:100%;overflow:hidden;border-radius:100px 100px 12px 12px;background:var(--surface)}
-.item:nth-child(even) .ph{border-radius:12px 12px 100px 12px}
-.item img{width:100%;height:auto;transition:transform .4s}
+.grid{display:grid;grid-auto-flow:dense;width:min(935px,100%);margin:0 auto}
+.item{position:relative;display:block;border:0;background:none;padding:0;margin:0;min-width:0;text-align:left;cursor:zoom-in;color:inherit}
+.item .ph{position:absolute;inset:0;overflow:hidden;border-radius:30px;background:var(--surface)}
+.item img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .item:hover img{transform:scale(1.04)}
-.item figcaption{display:flex;justify-content:space-between;padding:8px 4px 0;font-size:14px;font-weight:500;font-family:var(--display)}
+.item .cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.7));font:500 15px var(--display);opacity:0;transition:opacity .2s}
+.item:hover .cap,.item:focus-visible .cap{opacity:1}
 .item[hidden]{display:none}
-@media(max-width:1000px){.grid{width:80%}}
-@media(max-width:760px){.grid{width:100%;column-count:1}}
+@media(hover:none){.item .cap{opacity:1}}
 
 /* About */
 #about{padding:40px 0 120px}
@@ -136,8 +135,8 @@ nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
     <div class="about-row">
       <h2 class="big">Clear ideas, carefully made.</h2>
       <div class="r">
-        <p>Istvan Banto is a creative and innovative junior graphic designer with experience developing impactful visual communications across print and digital media. He is completing his BA (Hons) in Graphic Design at London College of Contemporary Arts (LCCA), a University for the Creative Arts (UCA) campus, with a final major advertisement project underway.</p>
-        <p>He combines formal education with practical experience in delivering high quality design solutions that convey information while adhering to brand guidelines, across publications, digital assets and campaign posters, managing each project from brief to finished piece.</p>
+        <p>Junior graphic designer finishing a BA (Hons) at London College of Contemporary Arts, with a final major advertisement project underway.</p>
+        <p>Experience across publications, digital assets and campaign posters, from brief to finished piece, always within brand guidelines.</p>
       </div>
     </div>
   </section>
@@ -187,11 +186,12 @@ const IMG_FOLDER = "imgs/";
 /* ---------- code below does not need editing ---------- */
 const grid = document.getElementById('grid');
 const filtersEl = document.getElementById('filters');
+const LOOKAHEAD = 8;   /* how many upcoming photos may be swapped in to fill a gap. Set to 1 to keep your exact order. */
+const GAP = 12;
 let current = 'All';
 
 const cats = [...new Set(WORK.map(w => w[2]))];
-const marqueeText = (cats.join(' \u2726 ') + ' \u2726 ').repeat(2);
-document.getElementById('marqueeTrack').textContent = marqueeText;
+document.getElementById('marqueeTrack').textContent = (cats.join(' \u2726 ') + ' \u2726 ').repeat(2);
 
 ['All', ...cats].forEach(c => {
   const b = document.createElement('button');
@@ -201,20 +201,64 @@ document.getElementById('marqueeTrack').textContent = marqueeText;
   filtersEl.appendChild(b);
 });
 
-WORK.forEach(([file, title, cat]) => {
+const loads = WORK.map(([file, title, cat]) => {
   const b = document.createElement('button');
-  b.className = 'item'; b.type = 'button'; b.dataset.cat = cat;
+  b.className = 'item'; b.type = 'button'; b.dataset.cat = cat; b.dataset.ratio = 1;
   b.setAttribute('aria-label', 'Open ' + title);
-  b.innerHTML = '<div class="ph"><img loading="lazy" alt="' + title + ', ' + cat + '" src="' + IMG_FOLDER + file + '"></div>' +
-                '<figcaption><span>' + title + '</span></figcaption>';
+  const img = new Image();
+  img.alt = title + ', ' + cat; img.src = IMG_FOLDER + file;
+  const ph = document.createElement('div'); ph.className = 'ph'; ph.appendChild(img);
+  const cap = document.createElement('span'); cap.className = 'cap'; cap.textContent = title;
+  b.append(ph, cap);
   b.onclick = () => open(b);
   grid.appendChild(b);
+  return new Promise(res => {
+    const done = () => { if (img.naturalWidth) b.dataset.ratio = img.naturalWidth / img.naturalHeight; res(); };
+    img.complete ? done() : (img.onload = done, img.onerror = res);
+  });
 });
+
+/* Tetris packing: every photo gets a cell shaped like the photo (portrait or landscape),
+   and the next photo goes wherever it leaves the smallest gap. */
+function layout(){
+  const W = grid.clientWidth, cols = W < 640 ? 2 : 3;
+  const c = (W - GAP * (cols - 1)) / cols, r = Math.max(20, Math.round(c / 6));
+  grid.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
+  grid.style.gridAutoRows = r + 'px';
+  grid.style.gap = GAP + 'px';
+  const items = [...grid.querySelectorAll('.item:not([hidden])')].map(it => {
+    const ratio = +it.dataset.ratio || 1;
+    const w = ratio > 1.25 ? 2 : 1;
+    const cellW = w * c + (w - 1) * GAP;
+    const n = Math.max(2, Math.round((cellW / ratio + GAP) / (r + GAP)));
+    return {it, w, n};
+  });
+  const h = Array(cols).fill(0);
+  while (items.length){
+    let best = null;
+    items.slice(0, LOOKAHEAD).forEach((t, i) => {
+      for (let col = 0; col <= cols - t.w; col++){
+        const seg = h.slice(col, col + t.w), top = Math.max(...seg);
+        const waste = seg.reduce((a, x) => a + top - x, 0);
+        const score = waste * 100 + top + i * 0.5;
+        if (!best || score < best.score) best = {t, i, col, top, score};
+      }
+    });
+    const {t, i, col, top} = best;
+    t.it.style.gridColumn = (col + 1) + ' / span ' + t.w;
+    t.it.style.gridRow = (top + 1) + ' / span ' + t.n;
+    for (let k = col; k < col + t.w; k++) h[k] = top + t.n;
+    items.splice(i, 1);
+  }
+}
 
 function apply(){
   filtersEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.textContent === current));
   grid.querySelectorAll('.item').forEach(it => it.hidden = current !== 'All' && it.dataset.cat !== current);
+  layout();
 }
+Promise.all(loads).then(apply);
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
 
 const lb = document.createElement('div');
 lb.innerHTML = `<div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" style="position:fixed;inset:0;z-index:50;background:rgba(5,6,8,.95);display:none;align-items:center;justify-content:center;padding:24px">
@@ -226,23 +270,5 @@ document.body.appendChild(lb.firstElementChild);
 const lbEl = document.getElementById('lb'), lbi = document.getElementById('lbi'), lbc = document.getElementById('lbc');
 let visible = [], idx = 0, opener = null;
 function show(){ const it = visible[idx], im = it.querySelector('img'); lbi.src = im.src; lbi.alt = im.alt;
-  lbc.textContent = it.querySelector('figcaption span').textContent + '  /  ' + it.dataset.cat; }
+  lbc.textContent = it.querySelector('.cap').textContent + '  /  ' + it.dataset.cat; }
 function open(el){ visible = [...grid.querySelectorAll('.item:not([hidden])')]; idx = visible.indexOf(el); opener = el; show();
-  lbEl.style.display = 'flex'; document.body.style.overflow = 'hidden'; document.getElementById('lbx').focus(); }
-function close(){ lbEl.style.display = 'none'; document.body.style.overflow = ''; if (opener) opener.focus(); }
-function step(d){ idx = (idx + d + visible.length) % visible.length; show(); }
-document.getElementById('lbx').onclick = close;
-document.getElementById('lbp').onclick = () => step(-1);
-document.getElementById('lbn').onclick = () => step(1);
-lbEl.addEventListener('click', e => { if (e.target === lbEl) close(); });
-document.addEventListener('keydown', e => {
-  if (lbEl.style.display !== 'flex') return;
-  if (e.key === 'Escape') close();
-  if (e.key === 'ArrowLeft') step(-1);
-  if (e.key === 'ArrowRight') step(1);
-});
-
-apply();
-</script>
-</body>
-</html>
