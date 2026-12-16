@@ -1,336 +1,125 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Istvan Banto - Graphic Designer</title>
-<meta name="description" content="Portfolio of Istvan Banto, graphic designer in London: campaign posters, publications and digital assets.">
-<link rel="icon" href="imgs/log.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,800&display=swap" rel="stylesheet">
-<style>
-:root{
-  /* ===== Change the yellow here, it updates the whole site ===== */
-  --accent:#FFD21F;
-  --accent-ink:#0b0d10;
-  --bg:#0b0d10; --surface:#12161b; --line:#232a33;
-  --text:#f2efe6; --muted:#b8b4a8;
-  --display:'Bricolage Grotesque',system-ui,sans-serif;
-  --sans:system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-a:hover{color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-img{max-width:100%;display:block}
-.wrap{max-width:1344px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
-.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
-.tag{font-family:var(--mono);font-size:13px;color:var(--accent)}
-.big{font-family:var(--display);font-weight:800;letter-spacing:-.04em;line-height:.88;margin:0}
-
-/* Header */
-header{position:sticky;top:0;z-index:20;background:rgba(11,13,16,.85);backdrop-filter:blur(8px)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
-.hero-emblem{width:17px;height:17px;box-sizing:border-box;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--display);font-weight:800;font-size:7px;color:var(--accent);letter-spacing:-.04em;user-select:none}
-nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;cursor:pointer;font:800 16px var(--display);border:2px solid transparent;transition:transform .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.primary{background:var(--accent);color:var(--accent-ink)}
-.btn.primary:hover{color:var(--accent-ink)}
-.btn.ghost{border-color:#3a3f47}
-.btn.ghost:hover{border-color:var(--accent)}
-
-/* Hero */
-.hero{position:relative;padding:clamp(56px,8vw,72px) 0 clamp(64px,8vw,96px)}
-.hero h1{font-size:clamp(70px,19vw,280px)}
-.hero h1.outline{color:transparent;-webkit-text-stroke:2px var(--text);padding-left:8%}
-.sticker{position:absolute;right:clamp(16px,6vw,64px);top:clamp(90px,16vw,150px);width:clamp(120px,16vw,200px);height:clamp(120px,16vw,200px);box-sizing:border-box;padding:16px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.sticker img{width:100%;height:100%;object-fit:contain}
-.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:56px;flex-wrap:wrap}
-.hero-row p{margin:0;font-size:22px;line-height:1.4;color:var(--muted);max-width:520px}
-.cta{display:flex;gap:16px;flex-wrap:wrap}
-
-/* Marquee */
-.marquee{background:var(--accent);color:var(--accent-ink);padding:11px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg);margin:0 -24px}
-.marquee-track{display:inline-block;font-size:clamp(20px,2.4vw,34px);animation:scroll 28s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
-@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* Work */
-#portfolio{padding:96px 0 120px}
-.filters{display:flex;gap:clamp(16px,4vw,40px);flex-wrap:wrap;margin-bottom:56px}
-.chip{background:none;border:0;cursor:pointer;font:800 clamp(22px,4vw,40px) var(--display);letter-spacing:-.02em;color:#6b7280;padding:4px 0;min-height:44px}
-.chip:hover{color:var(--text)}
-.chip[aria-pressed="true"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
-.grid{display:grid;grid-auto-flow:dense;width:min(935px,100%);margin:0 auto}
-.item{display:flex;flex-direction:column;gap:8px;border:0;background:none;padding:0;margin:0;min-width:0;text-align:left;cursor:zoom-in;color:inherit}
-.item .ph{flex:1;min-height:0;overflow:hidden;border-radius:25px;background:var(--surface)}
-.item img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.item:hover img{transform:scale(1.04)}
-.item .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 4px;height:26px;font:500 15px var(--display)}
-.item .meta span:last-child{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.item[hidden]{display:none}
-@media(max-width:640px){.grid{grid-template-columns:1fr !important;grid-auto-rows:auto !important}.item{grid-column:auto !important;grid-row:auto !important;height:360px}}
-
-/* About */
-#about{padding:40px 0 120px}
-.about-row{display:flex;gap:clamp(32px,7vw,96px);align-items:flex-start;flex-wrap:wrap}
-.about-row h2{flex:1 1 320px;font-size:clamp(40px,7vw,72px)}
-.about-row .r{flex:1 1 340px;font-size:20px;line-height:1.6;color:var(--muted)}
-.about-row .r p{margin:0 0 20px}
-
-/* Contact */
-#contact{background:var(--accent);color:var(--accent-ink);border-radius:48px 48px 0 0;padding:96px 0 48px}
-#contact a:hover{color:var(--accent-ink);opacity:.7}
-.c-row{display:flex;gap:64px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-.c-left{flex:1 1 520px;min-width:0}
-#contact h2{font-size:clamp(48px,6vw,84px)}
-.c-links{display:flex;gap:32px;flex-wrap:wrap;margin-top:32px;font:800 20px var(--display);letter-spacing:-.01em}
-.c-social{display:flex;gap:40px;align-items:center;flex-wrap:wrap;margin-top:36px}
-.qr{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.4);border-radius:18px;padding:14px 20px 14px 14px}
-.qr svg{width:104px;height:104px;flex:none}
-.qr b{display:block;font:800 17px/1.15 var(--display);margin-bottom:4px}
-.qr small{display:block;font:11px var(--mono);word-break:break-all;max-width:190px}
-.icons{display:flex;gap:40px;justify-content:space-around;flex:1;min-width:200px}
-.ic{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px}
-.ic span{font:13px var(--mono)}
-.cbox{width:400px;max-width:100%;background:var(--bg);color:var(--text);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:14px}
-.cbox h3{margin:0 0 4px;font:800 20px var(--display)}
-.cbox input,.cbox textarea{width:100%;background:var(--surface);border:1px solid #2a323d;border-radius:10px;color:var(--text);padding:0 16px;font:16px var(--sans)}
-.cbox input{height:48px}
-.cbox textarea{height:112px;padding:12px 16px;resize:vertical}
-.cbox ::placeholder{color:var(--muted)}
-.cbox .btn{background:var(--accent);color:var(--accent-ink);justify-content:center}
-.contact-foot{font-family:var(--mono);margin-top:64px;padding-top:24px;border-top:1px solid rgba(11,13,16,.25);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px}
-
-@media(max-width:760px){nav{display:none}.sticker{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
-</style>
+<meta charset="utf-8">
+<title>Istvan Banto — Artistic</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="76b1b37c-cdfa-42be-bd39-52c3f2cacf1c" data-page="Artistic-43gl.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
 </head>
 <body>
-
-<header>
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Istvan Banto, home"><div class="hero-emblem" aria-hidden="true">IB</div></a>
-    <nav aria-label="Main">
-      <a href="#portfolio">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="btn primary" href="#contact">Hire me</a>
-  </div>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#f2efe6;text-decoration:none}a:hover{color:#FFD21F}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px}
+.f{position:absolute;opacity:0;pointer-events:none}
+.flt{cursor:pointer;font:800 40px 'Bricolage Grotesque',sans-serif;color:#6b7280;letter-spacing:-.02em;padding:4px 0;min-height:44px}
+.flt:hover{color:#f2efe6}
+.pg:has(#fa:checked) label[for=fa],.pg:has(#fc:checked) label[for=fc],.pg:has(#fp:checked) label[for=fp],.pg:has(#fd:checked) label[for=fd]{color:#FFD21F;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.pg:has(#fc:checked) .tile:not(.c),.pg:has(#fp:checked) .tile:not(.p),.pg:has(#fd:checked) .tile:not(.d){display:none}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;font:800 17px 'Bricolage Grotesque',sans-serif}
+.big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.04em;line-height:.88;margin:0}
+@media(max-width:760px){.big{font-size:25vw !important}.nl{display:none !important}.row{flex-direction:column !important}.sticker{display:none !important}}
+.tet{container-type:inline-size;width:100%}
+.tet>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;grid-auto-rows:calc((100cqw - 36px)/9 - 13.5px)}
+.tet .tile{margin:0;min-width:0;display:flex;flex-direction:column;gap:8px}
+.tet .tile [data-picture-slot]{flex:1;min-height:0;border-radius:25px;box-sizing:border-box;display:flex;align-items:flex-end;padding:18px;font:13px 'JetBrains Mono',monospace}
+.tet .tile figcaption{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:500;padding:0 4px}
+.tet .tile figcaption span:last-child{font:11px 'JetBrains Mono',monospace;color:#9aa4b2;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:760px){.tet>div{grid-template-columns:1fr;grid-auto-rows:auto}.tet .tile{grid-column:auto !important;grid-row:auto !important;height:360px}.cbox{width:100% !important}}
+:root{--yellow:#FFD21F}
+.hero-emblem{width:17px;height:17px;box-sizing:border-box;border-radius:50%;border:2px solid var(--yellow);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:7px;color:var(--yellow);letter-spacing:-.04em;user-select:none}
+.fi::placeholder{color:#9aa4b2}
+.fi{width:100%;box-sizing:border-box;background:#12161b;border:1px solid #2a323d;border-radius:10px;color:#f2efe6;padding:0 16px;font:16px system-ui,sans-serif}
+.ic{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px;color:#0b0d10 !important}
+</style>
+</helmet>
+<div class="pg" style="background:#0b0d10;color:#f2efe6;font-family:'Bricolage Grotesque',sans-serif;overflow:hidden;min-height:3560px">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:20px 48px">
+<div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: row; gap: normal; justify-content: space-between; align-items: center"><div class="hero-emblem" aria-hidden="true" style="width: 52px; height: 52px; font-size: 25px; align-items: center; justify-content: center; flex-direction: row; text-align: center">IB</div></div>
+<nav class="nl mono" style="display:flex;gap:32px"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="#contact" style="background:#FFD21F;color:#0b0d10">Hire me</a>
 </header>
 
-<main id="top">
-  <section class="hero wrap">
-    <div class="tag">Graphic designer, London</div>
-    <h1 class="big">Istvan</h1>
-    <h1 class="big outline">Banto</h1>
-    <div class="sticker"><img src="imgs/log.png" alt="Istvan Banto logo" onerror="this.parentElement.remove()"></div>
-    <div class="hero-row">
-      <p>Posters, publications and digital work that makes people stop and read.</p>
-      <div class="cta">
-        <a class="btn primary" href="#portfolio" style="background:var(--text);color:var(--accent-ink)">See the work</a>
-        <a class="btn ghost" href="#contact">Say hello</a>
-      </div>
-    </div>
-  </section>
+<section style="position:relative;max-width:1344px;margin:0 auto;padding:72px 48px 96px;box-sizing:border-box">
+<div class="mono" style="color:#FFD21F;margin-bottom:24px">Graphic designer, London</div>
+<h1 class="big" style="font-size: clamp(88px,19vw,280px); position: relative">Istvan<img class="sticker" style="position: absolute; top: 114px; width: 231px; height: 231px; box-sizing: border-box; border-radius: 50%; display: block; min-width: 0; object-fit: contain; background-color: #ffd21f; left: 877px" src="./assets/eb57341313714b2e5852f30d0cd4fafe.png"></h1>
+<h1 class="big" style="font-size:clamp(88px,19vw,280px);color:transparent;-webkit-text-stroke:2px #f2efe6;padding-left:8%">Banto</h1>
 
-  <div class="marquee" aria-hidden="true"><span class="marquee-track" id="marqueeTrack"></span></div>
+<div class="row" style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:56px">
+<p style="margin:0;font-size:24px;line-height:1.35;color:#b8b4a8;max-width:520px">Posters, publications and digital work that makes people stop and read.</p>
+<div style="display:flex;gap:16px"><a class="btn" href="#work" style="background:#f2efe6;color:#0b0d10">See the work</a><a class="btn" href="#contact" style="border:2px solid #3a3f47">Say hello</a></div>
+</div></section>
 
-  <section id="portfolio" class="wrap">
-    <div class="filters" id="filters" role="group" aria-label="Filter work by category"></div>
-    <div class="grid" id="grid"></div>
-  </section>
+<section id="work" style="background:#FFD21F;color:#0b0d10;padding:12px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg);margin:0 -24px">
+<div class="big" style="font-size:34px;line-height:1.1;letter-spacing:-.02em">Campaigns &nbsp;✦&nbsp; Publications &nbsp;✦&nbsp; Digital &nbsp;✦&nbsp; Campaigns &nbsp;✦&nbsp; Publications &nbsp;✦&nbsp; Digital &nbsp;✦</div></section>
 
-  <section id="about" class="wrap">
-    <div class="about-row">
-      <h2 class="big">Clear ideas, carefully made.</h2>
-      <div class="r">
-        <p>Junior graphic designer finishing a BA (Hons) at London College of Contemporary Arts, with a final major advertisement project underway.</p>
-        <p>Experience across publications, digital assets and campaign posters, from brief to finished piece, always within brand guidelines.</p>
-      </div>
-    </div>
-  </section>
+<section style="max-width:1344px;margin:0 auto;padding:96px 48px 120px;box-sizing:border-box">
+<div style="width:min(935px,100%);margin:0 auto">
+<div role="radiogroup" aria-label="Filter by category" style="display:flex;gap:40px;flex-wrap:wrap;margin-bottom:56px">
+<input class="f" type="radio" name="f" id="fa" checked=""><label class="flt" for="fa">All</label>
+<input class="f" type="radio" name="f" id="fc"><label class="flt" for="fc">Campaigns</label>
+<input class="f" type="radio" name="f" id="fp"><label class="flt" for="fp">Publications</label>
+<input class="f" type="radio" name="f" id="fd"><label class="flt" for="fd">Digital</label>
+</div>
+<div class="tet"><div style="gap: 10px">
+<figure class="tile c" style="grid-column:1;grid-row:1 / span 4"><div data-picture-slot="" style="background:#FFD21F;color:#0b0d10">Drop image</div><figcaption><span>Campaign poster</span><span>Campaigns</span></figcaption></figure>
+<figure class="tile p" style="grid-column:2 / span 2;grid-row:1 / span 3"><div data-picture-slot="" style="background:#1d2230;color:#9aa4b2">Drop image</div><figcaption><span>Publication</span><span>Publications</span></figcaption></figure>
+<figure class="tile d" style="grid-column:1;grid-row:5 / span 3"><div data-picture-slot="" style="background:#262033;color:#9aa4b2">Drop image</div><figcaption><span>Social set</span><span>Digital</span></figcaption></figure>
+<figure class="tile p" style="grid-column:2;grid-row:4 / span 5"><div data-picture-slot="" style="background:#1c2a22;color:#9aa4b2">Drop image</div><figcaption><span>Brand guidelines</span><span>Publications</span></figcaption></figure>
+<figure class="tile c" style="grid-column:3;grid-row:4 / span 4"><div data-picture-slot="" style="background:#2b1f26;color:#9aa4b2">Drop image</div><figcaption><span>Exhibition print</span><span>Campaigns</span></figcaption></figure>
+<figure class="tile c" style="grid-column:1;grid-row:8 / span 5"><div data-picture-slot="" style="background:#202a38;color:#9aa4b2">Drop image</div><figcaption><span>Public awareness</span><span>Campaigns</span></figcaption></figure>
+<figure class="tile p" style="grid-column:2;grid-row:9 / span 4"><div data-picture-slot="" style="background:#FFD21F;color:#0b0d10">Drop image</div><figcaption><span>Community series</span><span>Publications</span></figcaption></figure>
+<figure class="tile d" style="grid-column:3;grid-row:8 / span 5"><div data-picture-slot="" style="background:#1f2833;color:#9aa4b2">Drop image</div><figcaption><span>Poster series</span><span>Digital</span></figcaption></figure>
+</div></div>
+</div></section>
 
-  <section id="contact">
-    <div class="wrap">
-      <div class="c-row">
-        <div class="c-left">
-          <h2 class="big">Let's make something.</h2>
-          <div class="c-links">
-            <a href="mailto:bantoistvan@gmail.com">bantoistvan@gmail.com</a>
-            <a href="tel:+447759425312">+44 7759 425312</a>
-          </div>
-          <div class="c-social">
-            <a class="qr" href="https://istibanto.github.io/istibanto-portfolio" aria-label="Open the live portfolio">
-              <svg viewBox="-2 -2 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for istibanto.github.io/istibanto-portfolio"><path fill="#0b0d10" d="M0 0h7v1h-7zM9 0h1v1h-1zM13 0h1v1h-1zM16 0h1v1h-1zM19 0h2v1h-2zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h5v1h-5zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM14 2h3v1h-3zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h1v1h-1zM13 3h1v1h-1zM15 3h3v1h-3zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM12 4h2v1h-2zM16 4h1v1h-1zM18 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM14 5h2v1h-2zM17 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h5v1h-5zM6 8h5v1h-5zM12 8h3v1h-3zM17 8h2v1h-2zM20 8h2v1h-2zM23 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM0 9h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM14 9h1v1h-1zM16 9h9v1h-9zM28 9h1v1h-1zM2 10h1v1h-1zM4 10h4v1h-4zM9 10h1v1h-1zM11 10h2v1h-2zM15 10h3v1h-3zM20 10h2v1h-2zM23 10h2v1h-2zM1 11h1v1h-1zM3 11h1v1h-1zM8 11h4v1h-4zM15 11h1v1h-1zM18 11h1v1h-1zM21 11h2v1h-2zM25 11h1v1h-1zM27 11h1v1h-1zM2 12h1v1h-1zM5 12h5v1h-5zM11 12h5v1h-5zM17 12h1v1h-1zM19 12h1v1h-1zM25 12h2v1h-2zM0 13h5v1h-5zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h2v1h-2zM16 13h9v1h-9zM28 13h1v1h-1zM0 14h8v1h-8zM13 14h3v1h-3zM18 14h1v1h-1zM20 14h2v1h-2zM24 14h3v1h-3zM0 15h2v1h-2zM3 15h3v1h-3zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM19 15h2v1h-2zM23 15h2v1h-2zM27 15h1v1h-1zM4 16h1v1h-1zM6 16h10v1h-10zM17 16h1v1h-1zM23 16h1v1h-1zM25 16h2v1h-2zM0 17h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM16 17h9v1h-9zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM6 18h2v1h-2zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h3v1h-3zM22 18h2v1h-2zM26 18h1v1h-1zM0 19h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM19 19h4v1h-4zM24 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM3 20h4v1h-4zM8 20h1v1h-1zM10 20h5v1h-5zM17 20h8v1h-8zM26 20h3v1h-3zM8 21h4v1h-4zM14 21h1v1h-1zM16 21h3v1h-3zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h3v1h-3zM12 22h1v1h-1zM14 22h2v1h-2zM17 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h2v1h-2zM15 23h2v1h-2zM20 23h1v1h-1zM24 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h8v1h-8zM20 24h5v1h-5zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h4v1h-4zM16 25h5v1h-5zM23 25h1v1h-1zM25 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h2v1h-2zM13 26h4v1h-4zM18 26h3v1h-3zM22 26h6v1h-6zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h4v1h-4zM20 27h1v1h-1zM23 27h3v1h-3zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h8v1h-8zM19 28h1v1h-1zM21 28h1v1h-1zM26 28h1v1h-1z"/></svg>
-              <span><b>Scan to open live portfolio</b><small>istibanto.github.io/istibanto-portfolio</small></span>
-            </a>
-            <div class="icons">
-              <a class="ic" href="https://instagram.com/istibanto" target="_blank" rel="noopener" aria-label="Instagram @istibanto"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b0d10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="#0b0d10"/></svg><span>@istibanto</span></a>
-              <a class="ic" href="https://linkedin.com/in/istibanto" target="_blank" rel="noopener" aria-label="LinkedIn istibanto"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b0d10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5"/><circle cx="8" cy="8" r=".6" fill="#0b0d10"/><path d="M12 16v-5M12 13c0-1.6 1.1-2.2 2.3-2.2s2 .9 2 2.3V16"/></svg><span>/in/istibanto</span></a>
-            </div>
-          </div>
-        </div>
-        <form class="cbox" id="form">
-          <h3>Send a quick message</h3>
-          <input id="name" type="text" aria-label="Your name" placeholder="Your name" required>
-          <input id="email" type="email" aria-label="Your email" placeholder="Your email" required>
-          <textarea id="msg" aria-label="Your message" placeholder="Tell me about your project or role..." required></textarea>
-          <button class="btn" type="submit">Send message</button>
-        </form>
-      </div>
-      <div class="contact-foot"><span>&copy; 2026 Istvan Banto</span><span>Designed &amp; coded by IB</span></div>
-    </div>
-  </section>
-</main>
 
-<script>
-/* ================================================================
-   ORGANISE YOUR PORTFOLIO HERE
-   One line per image: [file name, title, category].
-   - Change the title and category to anything you like.
-   - Categories appear as filter buttons automatically.
-   - Reorder lines to reorder the grid. Add a line to add an image.
-   The categories below are placeholders, edit them to match your work.
-   ================================================================ */
-const WORK = [
-  ["img-00000.jpg", "Project 1",  "Campaigns"],
-  ["img-00001.jpg", "Project 2",  "Publications"],
-  ["img-00002.jpg", "Project 3",  "Digital"],
-  ["img-00003.jpg", "Project 4",  "Campaigns"],
-  ["img-00004.jpg", "Project 5",  "Publications"],
-  ["img-00005.jpg", "Project 6",  "Digital"],
-  ["img-00006.jpg", "Project 7",  "Campaigns"],
-  ["img-00007.jpg", "Project 8",  "Publications"],
-  ["img-00008.jpg", "Project 9",  "Digital"],
-  ["img-00009.jpg", "Project 10", "Campaigns"],
-  ["img-00010.jpg", "Project 11", "Publications"],
-  ["img-00011.jpg", "Project 12", "Digital"],
-  ["img-00012.jpg", "Project 13", "Campaigns"],
-  ["img-00013.jpg", "Project 14", "Publications"],
-  ["img-00014.jpg", "Project 15", "Digital"]
-];
-const IMG_FOLDER = "imgs/";
+<section id="about" style="max-width:1344px;margin:0 auto;padding:40px 48px 120px;box-sizing:border-box">
+<div class="row" style="display:flex;gap:96px;align-items:flex-start">
+<h2 class="big" style="flex:1;font-size:72px;line-height:.95">Clear ideas, carefully made.</h2>
+<div style="flex:1;font-size:20px;line-height:1.6;color:#b8b4a8;font-family:system-ui,sans-serif">
+<p style="margin: 0 0 20px; font-size: 24px">Junior graphic designer finishing a BA (Hons) at London College of Contemporary Arts, with a final major advertisement project underway.</p>
+<p style="margin: 0; font-size: 24px">Experience across publications, digital assets and campaign posters, from brief to finished piece, always within brand guidelines.</p></div>
+</div></section>
 
-/* ---------- code below does not need editing ---------- */
-const grid = document.getElementById('grid');
-const filtersEl = document.getElementById('filters');
-const LOOKAHEAD = 8;   /* how many upcoming photos may be swapped in to fill a gap. Set to 1 to keep your exact order. */
-const GAP = 18;   /* space between photos, in px */
-const CAP = 34;   /* height of the title line under each photo */
-let current = 'All';
+<section id="contact" style="background:#FFD21F;color:#0b0d10;border-radius:48px 48px 0 0;padding:96px 48px 48px">
+<div data-dc-group="" style="box-sizing: border-box"><div style="max-width: 1248px; margin: 0 auto; height: 653px">
+<div class="row" style="display: flex; gap: 64px; align-items: flex-start; justify-content: space-between; height: 619px">
+<div style="flex: 1; min-width: 0; position: relative; height: 544px">
+<h2 class="big" style="padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; font-size: 172px; height: 305px; width: 815px">Let’s make something.</h2>
 
-const cats = [...new Set(WORK.map(w => w[2]))];
-document.getElementById('marqueeTrack').textContent = (cats.join(' \u2726 ') + ' \u2726 ').repeat(2);
+<div style="box-sizing: border-box; display: flex; flex-direction: row; width: 770px; height: 75px; background-color: #ffe488; border-radius: 14px; position: static; justify-content: flex-start; align-items: center"><div style="display: flex; gap: 32px; flex-wrap: wrap; margin-top: 32px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; width: 485px; align-items: center">
 
-['All', ...cats].forEach(c => {
-  const b = document.createElement('button');
-  b.className = 'chip'; b.textContent = c; b.type = 'button';
-  b.setAttribute('aria-pressed', c === 'All');
-  b.onclick = () => { current = c; apply(); };
-  filtersEl.appendChild(b);
-});
-
-const loads = WORK.map(([file, title, cat]) => {
-  const b = document.createElement('button');
-  b.className = 'item'; b.type = 'button'; b.dataset.cat = cat; b.dataset.ratio = 1;
-  b.setAttribute('aria-label', 'Open ' + title);
-  const img = new Image();
-  img.alt = title + ', ' + cat; img.src = IMG_FOLDER + file;
-  const ph = document.createElement('div'); ph.className = 'ph'; ph.appendChild(img);
-  const cap = document.createElement('div'); cap.className = 'meta';
-  cap.innerHTML = '<span></span><span></span>';
-  cap.children[0].textContent = title; cap.children[1].textContent = cat;
-  b.append(ph, cap);
-  b.onclick = () => open(b);
-  grid.appendChild(b);
-  return new Promise(res => {
-    const done = () => { if (img.naturalWidth) b.dataset.ratio = img.naturalWidth / img.naturalHeight; res(); };
-    img.complete ? done() : (img.onload = done, img.onerror = res);
-  });
-});
-
-/* Tetris packing: every photo gets a cell shaped like the photo (portrait or landscape),
-   and the next photo goes wherever it leaves the smallest gap. */
-function layout(){
-  const W = grid.clientWidth, cols = 3;
-  if (W < 640){ grid.querySelectorAll('.item').forEach(i => { i.style.gridColumn = i.style.gridRow = ''; }); return; }
-  const c = (W - GAP * (cols - 1)) / cols, r = Math.max(20, Math.round(c / 6));
-  grid.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
-  grid.style.gridAutoRows = r + 'px';
-  grid.style.gap = GAP + 'px';
-  const items = [...grid.querySelectorAll('.item:not([hidden])')].map(it => {
-    const ratio = +it.dataset.ratio || 1;
-    const w = ratio > 1.25 ? 2 : 1;
-    const cellW = w * c + (w - 1) * GAP;
-    const n = Math.max(3, Math.round((cellW / ratio + CAP + GAP) / (r + GAP)));
-    return {it, w, n};
-  });
-  const h = Array(cols).fill(0);
-  while (items.length){
-    let best = null;
-    items.slice(0, LOOKAHEAD).forEach((t, i) => {
-      for (let col = 0; col <= cols - t.w; col++){
-        const seg = h.slice(col, col + t.w), top = Math.max(...seg);
-        const waste = seg.reduce((a, x) => a + top - x, 0);
-        const score = waste * 100 + top + i * 0.5;
-        if (!best || score < best.score) best = {t, i, col, top, score};
-      }
-    });
-    const {t, i, col, top} = best;
-    t.it.style.gridColumn = (col + 1) + ' / span ' + t.w;
-    t.it.style.gridRow = (top + 1) + ' / span ' + t.n;
-    for (let k = col; k < col + t.w; k++) h[k] = top + t.n;
-    items.splice(i, 1);
-  }
+</div><div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: row; justify-content: flex-start; align-items: center; width: 747px; gap: 35px"><a href="mailto:bantoistvan@gmail.com" style="color: #0b0d10; width: 431px; height: 20px; display: flex; justify-content: flex-start; align-items: center; font-weight: 800; font-size: 36px">bantoistvan@gmail.com</a><a href="tel:+447759425312" style="color: #0b0d10; width: 406px; height: 66px; display: flex; justify-content: flex-start; align-items: center; font-size: 36px; text-align: left">+44 7759 425312</a></div>
+</div><div class="row" style="display: flex; gap: 40px; align-items: center; margin-top: 36px; position: relative; height: 128px">
+<a href="https://istibanto.github.io/istibanto-portfolio" aria-label="Open the live portfolio" style="display: flex; gap: 16px; align-items: center; background: rgba(255,255,255,.4); border-radius: 18px; padding: 14px 20px 14px 14px; color: #0b0d10; width: 394px; height: 84px; position: relative; padding-right: 14px">
+<svg width="104" height="104" viewBox="-2 -2 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for istibanto.github.io/istibanto-portfolio"><path fill="#0b0d10" d="M0 0h7v1h-7zM9 0h1v1h-1zM13 0h1v1h-1zM16 0h1v1h-1zM19 0h2v1h-2zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h5v1h-5zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM14 2h3v1h-3zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h1v1h-1zM13 3h1v1h-1zM15 3h3v1h-3zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM12 4h2v1h-2zM16 4h1v1h-1zM18 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM14 5h2v1h-2zM17 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h5v1h-5zM6 8h5v1h-5zM12 8h3v1h-3zM17 8h2v1h-2zM20 8h2v1h-2zM23 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM0 9h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM14 9h1v1h-1zM16 9h9v1h-9zM28 9h1v1h-1zM2 10h1v1h-1zM4 10h4v1h-4zM9 10h1v1h-1zM11 10h2v1h-2zM15 10h3v1h-3zM20 10h2v1h-2zM23 10h2v1h-2zM1 11h1v1h-1zM3 11h1v1h-1zM8 11h4v1h-4zM15 11h1v1h-1zM18 11h1v1h-1zM21 11h2v1h-2zM25 11h1v1h-1zM27 11h1v1h-1zM2 12h1v1h-1zM5 12h5v1h-5zM11 12h5v1h-5zM17 12h1v1h-1zM19 12h1v1h-1zM25 12h2v1h-2zM0 13h5v1h-5zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h2v1h-2zM16 13h9v1h-9zM28 13h1v1h-1zM0 14h8v1h-8zM13 14h3v1h-3zM18 14h1v1h-1zM20 14h2v1h-2zM24 14h3v1h-3zM0 15h2v1h-2zM3 15h3v1h-3zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM19 15h2v1h-2zM23 15h2v1h-2zM27 15h1v1h-1zM4 16h1v1h-1zM6 16h10v1h-10zM17 16h1v1h-1zM23 16h1v1h-1zM25 16h2v1h-2zM0 17h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM16 17h9v1h-9zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM6 18h2v1h-2zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h3v1h-3zM22 18h2v1h-2zM26 18h1v1h-1zM0 19h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM19 19h4v1h-4zM24 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM3 20h4v1h-4zM8 20h1v1h-1zM10 20h5v1h-5zM17 20h8v1h-8zM26 20h3v1h-3zM8 21h4v1h-4zM14 21h1v1h-1zM16 21h3v1h-3zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h3v1h-3zM12 22h1v1h-1zM14 22h2v1h-2zM17 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h2v1h-2zM15 23h2v1h-2zM20 23h1v1h-1zM24 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h8v1h-8zM20 24h5v1h-5zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h4v1h-4zM16 25h5v1h-5zM23 25h1v1h-1zM25 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h2v1h-2zM13 26h4v1h-4zM18 26h3v1h-3zM22 26h6v1h-6zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h4v1h-4zM20 27h1v1h-1zM23 27h3v1h-3zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h8v1h-8zM19 28h1v1h-1zM21 28h1v1h-1zM26 28h1v1h-1z"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 6px; max-width: 260px; width: 260px; height: 50px; justify-content: center"><span style="font-weight: 800; font-size: 18px; line-height: 1.15; width: 243px; height: 19px">Scan to open live portfolio</span><span class="mono" style="font-size: 11px; word-break: break-all; width: 273px">istibanto.github.io/istibanto-portfolio</span></span></a>
+<div style="display: flex; gap: 40px; justify-content: space-around; flex: 1; min-width: 200px; width: 272px; height: 112px; position: relative">
+<div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: row; gap: 40px; justify-content: space-around; align-items: normal; height: 112px"><a class="ic" href="https://instagram.com/istibanto" aria-label="Instagram @istibanto" style="background-color: #FFE488; border-radius: 18px; width: 112px; height: 112px; box-sizing: border-box; justify-content: center"><div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; justify-content: center; align-items: center; height: 90px"><div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; justify-content: center; align-items: center; height: 90px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b0d10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 112px; height: 75px"><rect x="3" y="3" width="18" height="18" rx="4"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r=".6" fill="#0b0d10"></circle></svg><span class="mono" style="width: 112px; height: 15px; font-size: 12px; text-align: center">@istibanto</span></div></div></a></div>
+<a class="ic" href="https://linkedin.com/in/istibanto" aria-label="LinkedIn istibanto" style="background-color: #FFE488; border-radius: 18px; width: 112px; height: 112px; box-sizing: border-box; justify-content: center"><div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; justify-content: center; align-items: center"><div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; justify-content: center; align-items: center; height: 112px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b0d10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 112px; height: 68px"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 11v5"></path><circle cx="8" cy="8" r=".6" fill="#0b0d10"></circle><path d="M12 16v-5M12 13c0-1.6 1.1-2.2 2.3-2.2s2 .9 2 2.3V16"></path></svg><span class="mono" style="width: 112px; height: 15px; font-size: 12px; text-align: center">/istibanto</span></div></div></a></div>
+</div></div>
+<form class="cbox" style="width: 400px; max-width: 100%; flex: 0 0 auto; box-sizing: border-box; background: #0b0d10; color: #f2efe6; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px; height: 577px">
+<h3 style="margin:0 0 4px;font-size:20px;font-weight:800">Send a quick message</h3>
+<input class="fi" type="text" aria-label="Your name" placeholder="Your name" style="height:48px">
+<input class="fi" type="email" aria-label="Your email" placeholder="Your email" style="height:48px">
+<textarea class="fi" aria-label="Your message" placeholder="Tell me about your project or role..." style="height: 320px; padding: 12px 16px; resize: vertical"></textarea>
+<button type="button" class="btn" style="background:#FFD21F;color:#0b0d10;justify-content:center;border:0;cursor:pointer">Send message</button></form>
+</div>
+<div data-dc-group="" style="box-sizing: border-box"><span>© 2026 Istvan Banto</span><span>Designed &amp; coded by IB</span></div>
+</div></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
 }
-
-function apply(){
-  filtersEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.textContent === current));
-  grid.querySelectorAll('.item').forEach(it => it.hidden = current !== 'All' && it.dataset.cat !== current);
-  layout();
-}
-Promise.all(loads).then(apply);
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
-
-const lb = document.createElement('div');
-lb.innerHTML = `<div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" style="position:fixed;inset:0;z-index:50;background:rgba(5,6,8,.95);display:none;align-items:center;justify-content:center;padding:24px">
-<button id="lbx" aria-label="Close" style="position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:50%;border:1px solid #3a3f47;background:#12161b;color:#f2efe6;font-size:22px;cursor:pointer">&times;</button>
-<button id="lbp" aria-label="Previous" style="position:absolute;left:20px;top:50%;width:48px;height:48px;border-radius:50%;border:1px solid #3a3f47;background:#12161b;color:#f2efe6;font-size:22px;cursor:pointer">&lsaquo;</button>
-<figure style="margin:0;max-width:min(1200px,100%);text-align:center"><img id="lbi" style="max-height:80vh;width:auto;margin:0 auto;border-radius:12px"><figcaption id="lbc" style="margin-top:16px;color:#b8b4a8;font-family:'JetBrains Mono',monospace;font-size:13px"></figcaption></figure>
-<button id="lbn" aria-label="Next" style="position:absolute;right:20px;top:50%;width:48px;height:48px;border-radius:50%;border:1px solid #3a3f47;background:#12161b;color:#f2efe6;font-size:22px;cursor:pointer">&rsaquo;</button></div>`;
-document.body.appendChild(lb.firstElementChild);
-const lbEl = document.getElementById('lb'), lbi = document.getElementById('lbi'), lbc = document.getElementById('lbc');
-let visible = [], idx = 0, opener = null;
-function show(){ const it = visible[idx], im = it.querySelector('img'); lbi.src = im.src; lbi.alt = im.alt;
-  lbc.textContent = it.querySelector('.meta span').textContent + '  /  ' + it.dataset.cat; }
-function open(el){ visible = [...grid.querySelectorAll('.item:not([hidden])')]; idx = visible.indexOf(el); opener = el; show();
-  lbEl.style.display = 'flex'; document.body.style.overflow = 'hidden'; document.getElementById('lbx').focus(); }
-function close(){ lbEl.style.display = 'none'; document.body.style.overflow = ''; if (opener) opener.focus(); }
-function step(d){ idx = (idx + d + visible.length) % visible.length; show(); }
-document.getElementById('lbx').onclick = close;
-document.getElementById('lbp').onclick = () => step(-1);
-document.getElementById('lbn').onclick = () => step(1);
-lbEl.addEventListener('click', e => { if (e.target === lbEl) close(); });
-document.addEventListener('keydown', e => {
-  if (lbEl.style.display !== 'flex') return;
-  if (e.key === 'Escape') close();
-  if (e.key === 'ArrowLeft') step(-1);
-  if (e.key === 'ArrowRight') step(1);
-});
-
-document.getElementById('form').addEventListener('submit', e => {
-  e.preventDefault();
-  const n = document.getElementById('name').value, m = document.getElementById('email').value, t = document.getElementById('msg').value;
-  location.href = 'mailto:bantoistvan@gmail.com?subject=' + encodeURIComponent('Portfolio enquiry from ' + n) +
-    '&body=' + encodeURIComponent(t + '\n\n' + n + ' (' + m + ')');
-});
 </script>
 </body>
 </html>
