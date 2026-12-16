@@ -1,907 +1,337 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Istvan Banto — Graphic Designer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #111111;
-            --surface: #1b1b1b;
-            --yellow: #F7D126;
-            --light: #F5F5F2;
-            --muted: #9E9E98;
-            --border: rgba(245, 245, 242, 0.14);
-            --radius-lg: clamp(36px, 8vw, 110px);
-            --radius-md: clamp(20px, 4vw, 36px);
-            --radius-sm: 14px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--light);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.5;
-            overflow-x: hidden;
-        }
-
-        /* Header */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(17, 17, 17, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-inner {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 1rem clamp(1rem, 3vw, 2rem);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .brand-logo {
-            font-family: 'Bricolage Grotesque', sans-serif;
-            font-weight: 800;
-            font-size: 1.35rem;
-            letter-spacing: 0.08em;
-            color: var(--bg);
-            background: var(--yellow);
-            padding: 0.25rem 0.65rem;
-            border-radius: 6px;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: clamp(1rem, 2.5vw, 2rem);
-        }
-
-        .nav-links a {
-            color: var(--light);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--yellow);
-        }
-
-        .btn-hire {
-            background: var(--yellow);
-            color: var(--bg) !important;
-            padding: 0.55rem 1.25rem;
-            border-radius: 999px;
-            font-weight: 700 !important;
-            transition: transform 0.2s ease, box-shadow 0.2s ease !important;
-        }
-
-        .btn-hire:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(247, 209, 38, 0.3);
-        }
-
-        /* Hero */
-        .hero {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 3vw, 2rem) clamp(2.5rem, 5vw, 4rem);
-        }
-
-        .eyebrow {
-            display: inline-block;
-            font-size: 0.9rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            color: var(--yellow);
-            margin-bottom: 1.25rem;
-        }
-
-        .hero-headline-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 2rem;
-            margin-bottom: 2.25rem;
-        }
-
-        .hero h1 {
-            font-family: 'Bricolage Grotesque', sans-serif;
-            font-weight: 800;
-            font-size: clamp(3.8rem, 11.5vw, 9rem);
-            line-height: 0.94;
-            letter-spacing: -0.04em;
-            color: var(--light);
-        }
-
-        .hero h1 .hero-outline {
-            display: inline-block;
-            padding-left: clamp(1.25rem, 4vw, 4rem);
-            color: transparent;
-            -webkit-text-stroke: 2px var(--light);
-        }
-
-        /* Circular Monogram Emblem */
-        .hero-emblem {
-            width: clamp(110px, 16vw, 190px);
-            height: clamp(110px, 16vw, 190px);
-            border-radius: 50%;
-            border: clamp(6px, 1vw, 10px) solid var(--yellow);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            font-family: 'Bricolage Grotesque', sans-serif;
-            font-weight: 800;
-            font-size: clamp(2.8rem, 6vw, 5rem);
-            color: var(--yellow);
-            letter-spacing: -0.04em;
-            user-select: none;
-        }
-
-        .hero-bottom-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-        }
-
-        .hero-sub {
-            max-width: 480px;
-            font-size: clamp(1.05rem, 1.8vw, 1.2rem);
-            color: var(--muted);
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.9rem;
-        }
-
-        .btn-primary {
-            background: var(--light);
-            color: var(--bg);
-            padding: 0.9rem 1.75rem;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            transition: transform 0.2s ease, background 0.2s ease;
-        }
-
-        .btn-primary:hover {
-            background: var(--yellow);
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--light);
-            padding: 0.9rem 1.75rem;
-            border-radius: 999px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-decoration: none;
-            border: 1.5px solid var(--border);
-            transition: border-color 0.2s ease, color 0.2s ease;
-        }
-
-        .btn-outline:hover {
-            border-color: var(--yellow);
-            color: var(--yellow);
-        }
-
-        /* Tilted Running Marquee Ticker */
-        .marquee-outer {
-            margin: 1.5rem -2vw 2.5rem;
-            transform: rotate(-1.6deg);
-            background: var(--yellow);
-            color: var(--bg);
-            padding: 0.95rem 0;
-            overflow: hidden;
-            white-space: nowrap;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-        }
-
-        .marquee-track {
-            display: inline-flex;
-            animation: marquee 22s linear infinite;
-            font-family: 'Bricolage Grotesque', sans-serif;
-            font-weight: 800;
-            font-size: clamp(1.1rem, 2.2vw, 1.4rem);
-            letter-spacing: 0.01em;
-        }
-
-        .marquee-track span {
-            padding-right: 1.5rem;
-        }
-
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        /* Work Section */
-        #work {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 3vw, 2rem) clamp(3.5rem, 7vw, 5.5rem);
-        }
-
-        .filter-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            margin-bottom: 2.75rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.75rem;
-        }
-
-        .filter-pill {
-            background: transparent;
-            color: var(--muted);
-            border: none;
-            padding: 0.4rem 0.1rem;
-            font-family: 'Bricolage Grotesque', sans-serif;
-            font-size: clamp(1.1rem, 2vw, 1.35rem);
-            font-weight: 700;
-            cursor: pointer;
-            position: relative;
-            transition: color 0.2s ease;
-        }
-
-        .filter-pill:hover {
-            color: var(--light);
-        }
-
-        .filter-pill.active {
-            color: var(--yellow);
-        }
-
-        .filter-pill.active::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: -0.8rem;
-            height: 3px;
-            background: var(--yellow);
-            border-radius: 2px;
-        }
-
-        /* Responsive Masonry Grid — preserves natural aspect ratios of every image */
-        .work-grid {
-            column-count: 3;
-            column-gap: clamp(1.25rem, 2.5vw, 2rem);
-        }
-
-        .work-card {
-            break-inside: avoid;
-            margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
-            cursor: pointer;
-            transition: transform 0.3s ease;
-            display: inline-block;
-            width: 100%;
-        }
-
-        .work-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .card-frame {
-            background: var(--surface);
-            overflow: hidden;
-            width: 100%;
-            line-height: 0;
-        }
-
-        /* Fluid asymmetric radii */
-        .shape-arch  { border-radius: var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-sm); }
-        .shape-leaf  { border-radius: var(--radius-sm) var(--radius-sm) var(--radius-lg) var(--radius-sm); }
-        .shape-pill  { border-radius: var(--radius-md); }
-        .shape-slant { border-radius: var(--radius-sm) var(--radius-lg) var(--radius-sm) var(--radius-lg); }
-
-        .card-frame img {
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 0.45s ease;
-        }
-
-        .work-card:hover .card-frame img {
-            transform: scale(1.03);
-        }
-
-        .card-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 0.75rem;
-            margin-top: 0.85rem;
-            padding: 0 0.25rem;
-        }
-
-        .card-title {
-            font-weight: 600;
-            font-size: 0.98rem;
-            color: var(--light);
-        }
-
-        .card-tag {
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--muted);
-            flex-shrink: 0;
-        }
-
-        @media (max-width: 1024px) {
-            .work-grid {
-                column-count: 2;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .work-grid {
-                column-count: 1;
-            }
-
-            .hero-headline-row {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
-
-        /* About Section */
-        #about {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: clamp(3.5rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem) clamp(4.5rem, 8vw, 6.5rem);
-            border-top: 1px solid var(--border);
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            gap: clamp(2rem, 5vw, 4rem);
-            align-items: start;
-        }
-
-        .about-grid h2 {
-            font-family: 'Bricolage Grotesque', sans-serif;
-            font-weight: 800;
-            font-size: clamp(2.3rem, 5vw, 4rem);
-            line-height: 1.02;
-            letter-spacing: -0.03em;
-        }
-
-        .about-copy p {
-            font-size: clamp(1rem, 1.5vw, 1.12rem);
-            color: #d6d6d0;
-            margin-bottom: 1.4rem;
-            line-height: 1.7;
-        }
-
-        /* Footer & Contact */
-        footer#contact {
-            background: var(--yellow);
-            color: var(--bg);
-            border-radius: clamp(24px, 4vw, 36px) clamp(24px, 4vw, 36px) 0 0;
-            padding: clamp(3.5rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem) 2.5rem;
-        }
-
-        .footer-inner {
-            max-width: 1280px;
-            margin: 0 auto;
-        }
-
-        .footer-top {
-            display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: clamp(2rem, 5vw, 3.5rem);
-            align-items: start;
-            margin-bottom: 3.5rem;
-        }
-
-        .footer-heading {
-            font-family: 'Bricolage Grotesque', sans-serif;
-            font-weight: 800;
-            font-size: clamp(2.8rem, 7vw, 6rem);
-            line-height: 0.95;
-            letter-spacing: -0.04em;
-            margin-bottom: 1.75rem;
-        }
-
-        .contact-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .contact-links a {
-            color: var(--bg);
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.05rem;
-            border-bottom: 2px solid transparent;
-            transition: border-color 0.2s ease;
-            word-break: break-word;
-        }
-
-        .contact-links a:hover {
-            border-bottom-color: var(--bg);
-        }
-
-        /* QR & Square Social Cards Row */
-        .footer-badges {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: stretch;
-            gap: 0.9rem;
-        }
-
-        .qr-box {
-            display: inline-flex;
-            align-items: center;
-            gap: 1rem;
-            background: rgba(17, 17, 17, 0.08);
-            padding: 0.85rem 1.1rem;
-            border-radius: 16px;
-            max-width: 100%;
-        }
-
-        .qr-wrapper {
-            position: relative;
-            width: 84px;
-            height: 84px;
-            flex-shrink: 0;
-        }
-
-        .qr-wrapper img {
-            width: 100%;
-            height: 100%;
-            display: block;
-            border-radius: 8px;
-        }
-
-        .qr-monogram {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: var(--yellow);
-            color: var(--bg);
-            font-family: 'Bricolage Grotesque', sans-serif;
-            font-weight: 800;
-            font-size: 0.85rem;
-            padding: 2px 5px;
-            border-radius: 4px;
-            line-height: 1;
-        }
-
-        .qr-caption {
-            font-size: 0.85rem;
-            font-weight: 700;
-            line-height: 1.35;
-        }
-
-        .qr-caption span {
-            display: block;
-            font-weight: 500;
-            opacity: 0.75;
-            font-size: 0.76rem;
-            word-break: break-all;
-        }
-
-        /* Square Social Cards (@istibanto / /istibanto) */
-        .social-cards {
-            display: flex;
-            gap: 0.9rem;
-        }
-
-        .social-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.55rem;
-            min-width: 104px;
-            padding: 0.85rem 0.95rem;
-            background: rgba(17, 17, 17, 0.08);
-            color: var(--bg);
-            text-decoration: none;
-            border-radius: 16px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-        }
-
-        .social-card svg {
-            width: 24px;
-            height: 24px;
-            flex-shrink: 0;
-        }
-
-        .social-card:hover {
-            background: var(--bg);
-            color: var(--yellow);
-            transform: translateY(-2px);
-        }
-
-        /* Contact Form inside Yellow Footer */
-        .footer-form {
-            background: var(--bg);
-            color: var(--light);
-            padding: clamp(1.4rem, 3vw, 2rem);
-            border-radius: 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .footer-form h3 {
-            font-family: 'Bricolage Grotesque', sans-serif;
-            font-size: 1.35rem;
-            margin-bottom: 0.2rem;
-        }
-
-        .footer-form input,
-        .footer-form textarea {
-            width: 100%;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--light);
-            padding: 0.85rem 1rem;
-            border-radius: 12px;
-            font-family: inherit;
-            font-size: 0.95rem;
-        }
-
-        .footer-form input:focus,
-        .footer-form textarea:focus {
-            outline: none;
-            border-color: var(--yellow);
-        }
-
-        .footer-form .btn-primary {
-            background: var(--yellow);
-            color: var(--bg);
-        }
-
-        .footer-bottom {
-            border-top: 1px solid rgba(17, 17, 17, 0.18);
-            padding-top: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
-            font-size: 0.85rem;
-            font-weight: 600;
-            opacity: 0.8;
-        }
-
-        /* Lightbox Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(10, 10, 10, 0.94);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: clamp(1rem, 3vw, 2rem);
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
-            max-width: 92vw;
-            max-height: 90vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .modal-content img {
-            max-width: 100%;
-            max-height: 78vh;
-            width: auto;
-            height: auto;
-            border-radius: 12px;
-            object-fit: contain;
-        }
-
-        .modal-caption {
-            margin-top: 0.9rem;
-            color: var(--yellow);
-            font-weight: 600;
-            font-size: 1rem;
-            text-align: center;
-        }
-
-        .modal-close {
-            position: fixed;
-            top: 18px;
-            right: 20px;
-            width: 44px;
-            height: 44px;
-            background: rgba(17, 17, 17, 0.85);
-            border: 1.5px solid var(--yellow);
-            color: var(--yellow);
-            font-size: 1.4rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s ease, color 0.2s ease;
-            z-index: 1001;
-        }
-
-        .modal-close:hover {
-            background: var(--yellow);
-            color: var(--bg);
-        }
-
-        @media (max-width: 860px) {
-            .about-grid,
-            .footer-top {
-                grid-template-columns: 1fr;
-            }
-
-            .nav-links a:not(.btn-hire) {
-                display: none;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Istvan Banto - Graphic Designer</title>
+<meta name="description" content="Portfolio of Istvan Banto, graphic designer in London: campaign posters, publications and digital assets.">
+<link rel="icon" href="imgs/log.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ===== Change the yellow here, it updates the whole site ===== */
+  --accent:#FFD21F;
+  --accent-ink:#0b0d10;
+  --bg:#0b0d10; --surface:#12161b; --line:#232a33;
+  --text:#f2efe6; --muted:#b8b4a8;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --sans:system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{max-width:100%;display:block}
+.wrap{max-width:1344px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+.tag{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.big{font-family:var(--display);font-weight:800;letter-spacing:-.04em;line-height:.88;margin:0}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(11,13,16,.85);backdrop-filter:blur(8px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.hero-emblem{width:52px;height:52px;box-sizing:border-box;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--display);font-weight:800;font-size:25px;color:var(--accent);letter-spacing:-.04em;user-select:none}
+nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;cursor:pointer;font:800 16px var(--display);border:2px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{color:var(--accent-ink)}
+.btn.ghost{border-color:#3a3f47}
+.btn.ghost:hover{border-color:var(--accent)}
+
+/* Hero */
+.hero{position:relative;padding:clamp(56px,8vw,72px) 0 clamp(64px,8vw,96px)}
+.hero h1{font-size:clamp(70px,19vw,280px)}
+.hero h1.outline{color:transparent;-webkit-text-stroke:2px var(--text);padding-left:8%}
+.sticker{position:absolute;right:clamp(16px,6vw,64px);top:clamp(90px,16vw,150px);width:clamp(120px,16vw,200px);height:clamp(120px,16vw,200px);box-sizing:border-box;padding:16px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sticker img{width:100%;height:100%;object-fit:contain}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:56px;flex-wrap:wrap}
+.hero-row p{margin:0;font-size:22px;line-height:1.4;color:var(--muted);max-width:520px}
+.cta{display:flex;gap:16px;flex-wrap:wrap}
+
+/* Marquee */
+.marquee{background:var(--accent);color:var(--accent-ink);padding:11px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg);margin:0 -24px}
+.marquee-track{display:inline-block;font-size:clamp(20px,2.4vw,34px);animation:scroll 28s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Work */
+#portfolio{padding:96px 0 120px}
+.filters{display:flex;gap:clamp(16px,4vw,40px);flex-wrap:wrap;margin-bottom:56px}
+.chip{background:none;border:0;cursor:pointer;font:800 clamp(22px,4vw,40px) var(--display);letter-spacing:-.02em;color:#6b7280;padding:4px 0;min-height:44px}
+.chip:hover{color:var(--text)}
+.chip[aria-pressed="true"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.grid{display:grid;grid-auto-flow:dense;width:min(935px,100%);margin:0 auto}
+.item{display:flex;flex-direction:column;gap:8px;border:0;background:none;padding:0;margin:0;min-width:0;text-align:left;cursor:zoom-in;color:inherit}
+.item .ph{flex:1;min-height:0;overflow:hidden;border-radius:25px;background:var(--surface)}
+.item img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.item:hover img{transform:scale(1.04)}
+.item .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 4px;height:26px;font:500 15px var(--display)}
+.item .meta span:last-child{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.item[hidden]{display:none}
+@media(max-width:640px){.grid{grid-template-columns:1fr !important;grid-auto-rows:auto !important}.item{grid-column:auto !important;grid-row:auto !important;height:360px}}
+
+/* About */
+#about{padding:40px 0 120px}
+.about-row{display:flex;gap:clamp(32px,7vw,96px);align-items:flex-start;flex-wrap:wrap}
+.about-row h2{flex:1 1 320px;font-size:clamp(40px,7vw,72px)}
+.about-row .r{flex:1 1 340px;font-size:24px;line-height:1.6;color:var(--muted)}
+.about-row .r p{margin:0 0 20px}
+
+/* Contact */
+#contact{background:var(--accent);color:var(--accent-ink);border-radius:48px 48px 0 0;padding:96px 0 48px}
+#contact a:hover{color:var(--accent-ink);opacity:.7}
+.c-row{display:flex;gap:64px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.c-left{flex:1 1 520px;min-width:0}
+#contact h2{font-size:clamp(56px,11.9vw,172px);overflow-wrap:break-word}
+.c-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 35px;margin-top:32px;padding:14px 24px;max-width:770px;background:#FFE488;border-radius:14px;font:800 clamp(18px,2.4vw,34px) var(--display);letter-spacing:-.01em}
+.c-social{display:flex;gap:40px;align-items:center;flex-wrap:wrap;margin-top:36px}
+.qr{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.4);border-radius:18px;padding:14px;width:394px;max-width:100%}
+.qr svg{width:104px;height:104px;flex:none}
+.qr b{display:block;font:800 18px/1.15 var(--display);margin-bottom:6px}
+.qr small{display:block;font:11px var(--mono);word-break:break-all;max-width:260px}
+.icons{display:flex;gap:48px;justify-content:space-around;flex:none}
+.ic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:112px;height:112px;flex:none;box-sizing:border-box;background:#FFE488;border-radius:18px}
+.ic svg{width:70px;height:70px}
+.ic span{font:12px var(--mono);text-align:center}
+.cbox{width:400px;max-width:100%;background:var(--bg);color:var(--text);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.cbox h3{margin:0 0 4px;font:800 20px var(--display)}
+.cbox input,.cbox textarea{width:100%;background:var(--surface);border:1px solid #2a323d;border-radius:10px;color:var(--text);padding:0 16px;font:16px var(--sans)}
+.cbox input{height:48px}
+.cbox textarea{height:320px;padding:12px 16px;resize:vertical}
+.cbox ::placeholder{color:var(--muted)}
+.cbox .btn{background:var(--accent);color:var(--accent-ink);justify-content:center}
+.contact-foot{font-family:var(--mono);margin-top:64px;padding-top:24px;border-top:1px solid rgba(11,13,16,.25);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px}
+
+@media(max-width:760px){nav{display:none}.sticker{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+</style>
 </head>
 <body>
 
-    <!-- Header -->
-    <header>
-        <div class="nav-inner">
-            <a href="#" class="brand-logo" aria-label="Istvan Banto Home">IB</a>
-            <nav class="nav-links">
-                <a href="#work">Work</a>
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-                <a href="#contact" class="btn-hire">Hire me</a>
-            </nav>
-        </div>
-    </header>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Istvan Banto, home"><div class="hero-emblem" aria-hidden="true">IB</div></a>
+    <nav aria-label="Main">
+      <a href="#portfolio">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn primary" href="#contact">Hire me</a>
+  </div>
+</header>
 
-    <!-- Hero -->
-    <section class="hero">
-        <span class="eyebrow">Graphic designer, London</span>
-        <div class="hero-headline-row">
-            <h1>Istvan<br><span class="hero-outline">Banto</span></h1>
-            <div class="hero-emblem" aria-hidden="true">IB</div>
-        </div>
-        <div class="hero-bottom-row">
-            <p class="hero-sub">Posters, publications and digital work that makes people stop and read.</p>
-            <div class="hero-actions">
-                <a href="#work" class="btn-primary">See the work</a>
-                <a href="#contact" class="btn-outline">Say hello</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Tilted Running Marquee -->
-    <div class="marquee-outer" aria-hidden="true">
-        <div class="marquee-track">
-            <span>Campaigns &nbsp;✦&nbsp; Publications &nbsp;✦&nbsp; Digital &nbsp;✦&nbsp; Campaigns &nbsp;✦&nbsp; Publications &nbsp;✦&nbsp; Digital &nbsp;✦&nbsp;</span>
-            <span>Campaigns &nbsp;✦&nbsp; Publications &nbsp;✦&nbsp; Digital &nbsp;✦&nbsp; Campaigns &nbsp;✦&nbsp; Publications &nbsp;✦&nbsp; Digital &nbsp;✦&nbsp;</span>
-        </div>
+<main id="top">
+  <section class="hero wrap">
+    <div class="tag">Graphic designer, London</div>
+    <h1 class="big">Istvan</h1>
+    <h1 class="big outline">Banto</h1>
+    <div class="sticker"><img src="imgs/log.png" alt="Istvan Banto logo" onerror="this.parentElement.remove()"></div>
+    <div class="hero-row">
+      <p>Posters, publications and digital work that makes people stop and read.</p>
+      <div class="cta">
+        <a class="btn primary" href="#portfolio" style="background:var(--text);color:var(--accent-ink)">See the work</a>
+        <a class="btn ghost" href="#contact">Say hello</a>
+      </div>
     </div>
+  </section>
 
-    <!-- Portfolio Section -->
-    <section id="work">
-        <div class="filter-bar" role="tablist" aria-label="Filter portfolio work">
-            <button class="filter-pill active" data-filter="all">All</button>
-            <button class="filter-pill" data-filter="campaigns">Campaigns</button>
-            <button class="filter-pill" data-filter="publications">Publications</button>
-            <button class="filter-pill" data-filter="digital">Digital</button>
-        </div>
+  <div class="marquee" aria-hidden="true"><span class="marquee-track" id="marqueeTrack"></span></div>
 
-        <div class="work-grid" id="workGrid"></div>
-    </section>
+  <section id="portfolio" class="wrap">
+    <div class="filters" id="filters" role="group" aria-label="Filter work by category"></div>
+    <div class="grid" id="grid"></div>
+  </section>
 
-    <!-- About Section -->
-    <section id="about">
-        <div class="about-grid">
-            <h2>Clear ideas,<br>carefully made.</h2>
-            <div class="about-copy">
-                <p>Graphic designer holding a BA (Hons) in Graphic Design from the London College of Contemporary Arts (LCCA), creating clear and engaging visual communications across print and digital media.</p>
-                <p>Experience across publications, digital assets and campaign posters, from initial brief and concept development to finished piece, always within established brand guidelines.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer & Contact -->
-    <footer id="contact">
-        <div class="footer-inner">
-            <div class="footer-top">
-                <div>
-                    <h2 class="footer-heading">Let’s make<br>something.</h2>
-                    <div class="contact-links">
-                        <a href="mailto:bantoistvan@gmail.com">bantoistvan@gmail.com</a>
-                        <a href="tel:+447759425312">+44 7759 425312</a>
-                        <a href="https://linkedin.com/in/istibanto" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="https://instagram.com/istibanto" target="_blank" rel="noopener noreferrer">Instagram</a>
-                    </div>
-
-                    <div class="footer-badges">
-                        <div class="qr-box">
-                            <div class="qr-wrapper">
-                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=F7D126&color=111111&data=https://istibanto.github.io/istibanto-portfolio/" alt="QR code linking to Istvan Banto portfolio">
-                                <div class="qr-monogram">IB</div>
-                            </div>
-                            <div class="qr-caption">
-                                Scan to open live portfolio
-                                <span>istibanto.github.io/istibanto-portfolio</span>
-                            </div>
-                        </div>
-
-                        <div class="social-cards">
-                            <a href="https://instagram.com/istibanto" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="Instagram @istibanto">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                                </svg>
-                                <span>@istibanto</span>
-                            </a>
-
-                            <a href="https://linkedin.com/in/istibanto" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="LinkedIn /istibanto">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                                    <rect x="2" y="9" width="4" height="12"></rect>
-                                    <circle cx="4" cy="4" r="2"></circle>
-                                </svg>
-                                <span>/istibanto</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <form class="footer-form" id="contactForm" onsubmit="handleContactSubmit(event)">
-                    <h3>Send a quick message</h3>
-                    <input type="text" id="senderName" name="name" placeholder="Your name" required>
-                    <input type="email" id="senderEmail" name="email" placeholder="Your email" required>
-                    <textarea id="senderMessage" name="message" rows="4" placeholder="Tell me about your project or role..." required></textarea>
-                    <button type="submit" class="btn-primary">Send message</button>
-                </form>
-            </div>
-
-            <div class="footer-bottom">
-                <span>&copy; 2026 Istvan Banto</span>
-                <span>Designed &amp; coded by IB</span>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Lightbox Modal -->
-    <div class="modal" id="imageModal" role="dialog" aria-modal="true">
-        <button class="modal-close" onclick="closeModal()" aria-label="Close preview">✕</button>
-        <div class="modal-content">
-            <img id="modalImage" src="" alt="">
-            <div class="modal-caption" id="modalCaption"></div>
-        </div>
+  <section id="about" class="wrap">
+    <div class="about-row">
+      <h2 class="big">Clear ideas, carefully made.</h2>
+      <div class="r">
+        <p>Junior graphic designer finishing a BA (Hons) at London College of Contemporary Arts, with a final major advertisement project underway.</p>
+        <p>Experience across publications, digital assets and campaign posters, from brief to finished piece, always within brand guidelines.</p>
+      </div>
     </div>
+  </section>
 
-    <script>
-        const projects = [
-            { img: 'imgs/img-00000.jpg', title: 'Campaign poster',     category: 'campaigns',    shape: 'shape-arch' },
-            { img: 'imgs/img-00001.jpg', title: 'Publication',         category: 'publications', shape: 'shape-leaf' },
-            { img: 'imgs/img-00002.jpg', title: 'Digital asset',       category: 'digital',      shape: 'shape-pill' },
-            { img: 'imgs/img-00003.jpg', title: 'Social set',          category: 'digital',      shape: 'shape-slant' },
-            { img: 'imgs/img-00004.jpg', title: 'Public awareness',    category: 'campaigns',    shape: 'shape-arch' },
-            { img: 'imgs/img-00005.jpg', title: 'Brand guidelines',    category: 'publications', shape: 'shape-leaf' },
-            { img: 'imgs/img-00006.jpg', title: 'Print booklet',       category: 'publications', shape: 'shape-pill' },
-            { img: 'imgs/img-00007.jpg', title: 'Community series',    category: 'campaigns',    shape: 'shape-slant' },
-            { img: 'imgs/img-00008.jpg', title: 'Visual identity',     category: 'campaigns',    shape: 'shape-arch' },
-            { img: 'imgs/img-00009.jpg', title: 'Editorial layout',    category: 'publications', shape: 'shape-leaf' },
-            { img: 'imgs/img-00010.jpg', title: 'Interactive UI',      category: 'digital',      shape: 'shape-pill' },
-            { img: 'imgs/img-00011.jpg', title: 'Exhibition print',    category: 'campaigns',    shape: 'shape-slant' },
-            { img: 'imgs/img-00012.jpg', title: 'Magazine spread',     category: 'publications', shape: 'shape-arch' },
-            { img: 'imgs/img-00013.jpg', title: 'Web campaign',        category: 'digital',      shape: 'shape-leaf' },
-            { img: 'imgs/img-00014.jpg', title: 'Poster series',       category: 'campaigns',    shape: 'shape-pill' }
-        ];
+  <section id="contact">
+    <div class="wrap">
+      <div class="c-row">
+        <div class="c-left">
+          <h2 class="big">Let's make something.</h2>
+          <div class="c-links">
+            <a href="mailto:bantoistvan@gmail.com">bantoistvan@gmail.com</a>
+            <a href="tel:+447759425312">+44 7759 425312</a>
+          </div>
+          <div class="c-social">
+            <a class="qr" href="https://istibanto.github.io/istibanto-portfolio" aria-label="Open the live portfolio">
+              <svg viewBox="-2 -2 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for istibanto.github.io/istibanto-portfolio"><path fill="#0b0d10" d="M0 0h7v1h-7zM9 0h1v1h-1zM13 0h1v1h-1zM16 0h1v1h-1zM19 0h2v1h-2zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h5v1h-5zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM14 2h3v1h-3zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h1v1h-1zM13 3h1v1h-1zM15 3h3v1h-3zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM12 4h2v1h-2zM16 4h1v1h-1zM18 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM14 5h2v1h-2zM17 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h5v1h-5zM6 8h5v1h-5zM12 8h3v1h-3zM17 8h2v1h-2zM20 8h2v1h-2zM23 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM0 9h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM14 9h1v1h-1zM16 9h9v1h-9zM28 9h1v1h-1zM2 10h1v1h-1zM4 10h4v1h-4zM9 10h1v1h-1zM11 10h2v1h-2zM15 10h3v1h-3zM20 10h2v1h-2zM23 10h2v1h-2zM1 11h1v1h-1zM3 11h1v1h-1zM8 11h4v1h-4zM15 11h1v1h-1zM18 11h1v1h-1zM21 11h2v1h-2zM25 11h1v1h-1zM27 11h1v1h-1zM2 12h1v1h-1zM5 12h5v1h-5zM11 12h5v1h-5zM17 12h1v1h-1zM19 12h1v1h-1zM25 12h2v1h-2zM0 13h5v1h-5zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h2v1h-2zM16 13h9v1h-9zM28 13h1v1h-1zM0 14h8v1h-8zM13 14h3v1h-3zM18 14h1v1h-1zM20 14h2v1h-2zM24 14h3v1h-3zM0 15h2v1h-2zM3 15h3v1h-3zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM19 15h2v1h-2zM23 15h2v1h-2zM27 15h1v1h-1zM4 16h1v1h-1zM6 16h10v1h-10zM17 16h1v1h-1zM23 16h1v1h-1zM25 16h2v1h-2zM0 17h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM16 17h9v1h-9zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM6 18h2v1h-2zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h3v1h-3zM22 18h2v1h-2zM26 18h1v1h-1zM0 19h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM19 19h4v1h-4zM24 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM3 20h4v1h-4zM8 20h1v1h-1zM10 20h5v1h-5zM17 20h8v1h-8zM26 20h3v1h-3zM8 21h4v1h-4zM14 21h1v1h-1zM16 21h3v1h-3zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h3v1h-3zM12 22h1v1h-1zM14 22h2v1h-2zM17 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h2v1h-2zM15 23h2v1h-2zM20 23h1v1h-1zM24 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h8v1h-8zM20 24h5v1h-5zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h4v1h-4zM16 25h5v1h-5zM23 25h1v1h-1zM25 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h2v1h-2zM13 26h4v1h-4zM18 26h3v1h-3zM22 26h6v1h-6zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h4v1h-4zM20 27h1v1h-1zM23 27h3v1h-3zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h8v1h-8zM19 28h1v1h-1zM21 28h1v1h-1zM26 28h1v1h-1z"/></svg>
+              <span><b>Scan to open live portfolio</b><small>istibanto.github.io/istibanto-portfolio</small></span>
+            </a>
+            <div class="icons">
+              <a class="ic" href="https://instagram.com/istibanto" target="_blank" rel="noopener" aria-label="Instagram @istibanto"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b0d10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="#0b0d10"/></svg><span>@istibanto</span></a>
+              <a class="ic" href="https://linkedin.com/in/istibanto" target="_blank" rel="noopener" aria-label="LinkedIn istibanto"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b0d10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5"/><circle cx="8" cy="8" r=".6" fill="#0b0d10"/><path d="M12 16v-5M12 13c0-1.6 1.1-2.2 2.3-2.2s2 .9 2 2.3V16"/></svg><span>/istibanto</span></a>
+            </div>
+          </div>
+        </div>
+        <form class="cbox" id="form">
+          <h3>Send a quick message</h3>
+          <input id="name" type="text" aria-label="Your name" placeholder="Your name" required>
+          <input id="email" type="email" aria-label="Your email" placeholder="Your email" required>
+          <textarea id="msg" aria-label="Your message" placeholder="Tell me about your project or role..." required></textarea>
+          <button class="btn" type="submit">Send message</button>
+        </form>
+      </div>
+      <div class="contact-foot"><span>&copy; 2026 Istvan Banto</span><span>Designed &amp; coded by IB</span></div>
+    </div>
+  </section>
+</main>
 
-        const workGrid = document.getElementById('workGrid');
+<script>
+/* ================================================================
+   ORGANISE YOUR PORTFOLIO HERE
+   One line per image: [file name, title, category].
+   - Change the title and category to anything you like.
+   - Categories appear as filter buttons automatically.
+   - Reorder lines to reorder the grid. Add a line to add an image.
+   The categories below are placeholders, edit them to match your work.
+   ================================================================ */
+const WORK = [
+  ["img-00000.jpg", "Project 1",  "Campaigns"],
+  ["img-00001.jpg", "Project 2",  "Publications"],
+  ["img-00002.jpg", "Project 3",  "Digital"],
+  ["img-00003.jpg", "Project 4",  "Campaigns"],
+  ["img-00004.jpg", "Project 5",  "Publications"],
+  ["img-00005.jpg", "Project 6",  "Digital"],
+  ["img-00006.jpg", "Project 7",  "Campaigns"],
+  ["img-00007.jpg", "Project 8",  "Publications"],
+  ["img-00008.jpg", "Project 9",  "Digital"],
+  ["img-00009.jpg", "Project 10", "Campaigns"],
+  ["img-00010.jpg", "Project 11", "Publications"],
+  ["img-00011.jpg", "Project 12", "Digital"],
+  ["img-00012.jpg", "Project 13", "Campaigns"],
+  ["img-00013.jpg", "Project 14", "Publications"],
+  ["img-00014.jpg", "Project 15", "Digital"]
+];
+const IMG_FOLDER = "imgs/";
 
-        function renderWork(filter = 'all') {
-            workGrid.innerHTML = '';
-            const filtered = filter === 'all'
-                ? projects
-                : projects.filter(p => p.category === filter);
+/* ---------- code below does not need editing ---------- */
+const grid = document.getElementById('grid');
+const filtersEl = document.getElementById('filters');
+const LOOKAHEAD = 8;   /* how many upcoming photos may be swapped in to fill a gap. Set to 1 to keep your exact order. */
+const GAP = 18;   /* space between photos, in px */
+const CAP = 34;   /* height of the title line under each photo */
+let current = 'All';
 
-            filtered.forEach(item => {
-                const card = document.createElement('article');
-                card.className = 'work-card';
-                card.onclick = () => openModal(item.img, item.title);
-                card.innerHTML = `
-                    <div class="card-frame ${item.shape}">
-                        <img src="${item.img}" alt="${item.title}" loading="lazy">
-                    </div>
-                    <div class="card-meta">
-                        <span class="card-title">${item.title}</span>
-                        <span class="card-tag">${item.category}</span>
-                    </div>
-                `;
-                workGrid.appendChild(card);
-            });
-        }
+const cats = [...new Set(WORK.map(w => w[2]))];
+document.getElementById('marqueeTrack').textContent = (cats.join(' \u2726 ') + ' \u2726 ').repeat(2);
 
-        document.querySelectorAll('.filter-pill').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                renderWork(btn.dataset.filter);
-            });
-        });
+['All', ...cats].forEach(c => {
+  const b = document.createElement('button');
+  b.className = 'chip'; b.textContent = c; b.type = 'button';
+  b.setAttribute('aria-pressed', c === 'All');
+  b.onclick = () => { current = c; apply(); };
+  filtersEl.appendChild(b);
+});
 
-        function openModal(src, title) {
-            const modal = document.getElementById('imageModal');
-            document.getElementById('modalImage').src = src;
-            document.getElementById('modalCaption').textContent = title;
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
+const loads = WORK.map(([file, title, cat]) => {
+  const b = document.createElement('button');
+  b.className = 'item'; b.type = 'button'; b.dataset.cat = cat; b.dataset.ratio = 1;
+  b.setAttribute('aria-label', 'Open ' + title);
+  const img = new Image();
+  img.alt = title + ', ' + cat; img.src = IMG_FOLDER + file;
+  const ph = document.createElement('div'); ph.className = 'ph'; ph.appendChild(img);
+  const cap = document.createElement('div'); cap.className = 'meta';
+  cap.innerHTML = '<span></span><span></span>';
+  cap.children[0].textContent = title; cap.children[1].textContent = cat;
+  b.append(ph, cap);
+  b.onclick = () => open(b);
+  grid.appendChild(b);
+  return new Promise(res => {
+    const done = () => { if (img.naturalWidth) b.dataset.ratio = img.naturalWidth / img.naturalHeight; res(); };
+    img.complete ? done() : (img.onload = done, img.onerror = res);
+  });
+});
 
-        function closeModal() {
-            document.getElementById('imageModal').classList.remove('active');
-            document.body.style.overflow = '';
-        }
+/* Tetris packing: every photo gets a cell shaped like the photo (portrait or landscape),
+   and the next photo goes wherever it leaves the smallest gap. */
+function layout(){
+  const W = grid.clientWidth, cols = 3;
+  if (W < 640){ grid.querySelectorAll('.item').forEach(i => { i.style.gridColumn = i.style.gridRow = ''; }); return; }
+  const c = (W - GAP * (cols - 1)) / cols, r = Math.max(20, Math.round(c / 6));
+  grid.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
+  grid.style.gridAutoRows = r + 'px';
+  grid.style.gap = GAP + 'px';
+  const items = [...grid.querySelectorAll('.item:not([hidden])')].map(it => {
+    const ratio = +it.dataset.ratio || 1;
+    const w = ratio > 1.25 ? 2 : 1;
+    const cellW = w * c + (w - 1) * GAP;
+    const n = Math.max(3, Math.round((cellW / ratio + CAP + GAP) / (r + GAP)));
+    return {it, w, n};
+  });
+  const h = Array(cols).fill(0);
+  while (items.length){
+    let best = null;
+    items.slice(0, LOOKAHEAD).forEach((t, i) => {
+      for (let col = 0; col <= cols - t.w; col++){
+        const seg = h.slice(col, col + t.w), top = Math.max(...seg);
+        const waste = seg.reduce((a, x) => a + top - x, 0);
+        const score = waste * 100 + top + i * 0.5;
+        if (!best || score < best.score) best = {t, i, col, top, score};
+      }
+    });
+    const {t, i, col, top} = best;
+    t.it.style.gridColumn = (col + 1) + ' / span ' + t.w;
+    t.it.style.gridRow = (top + 1) + ' / span ' + t.n;
+    for (let k = col; k < col + t.w; k++) h[k] = top + t.n;
+    items.splice(i, 1);
+  }
+}
 
-        document.getElementById('imageModal').addEventListener('click', (e) => {
-            if (e.target.id === 'imageModal') closeModal();
-        });
+function apply(){
+  filtersEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.textContent === current));
+  grid.querySelectorAll('.item').forEach(it => it.hidden = current !== 'All' && it.dataset.cat !== current);
+  layout();
+}
+Promise.all(loads).then(apply);
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
-        });
+const lb = document.createElement('div');
+lb.innerHTML = `<div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" style="position:fixed;inset:0;z-index:50;background:rgba(5,6,8,.95);display:none;align-items:center;justify-content:center;padding:24px">
+<button id="lbx" aria-label="Close" style="position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:50%;border:1px solid #3a3f47;background:#12161b;color:#f2efe6;font-size:22px;cursor:pointer">&times;</button>
+<button id="lbp" aria-label="Previous" style="position:absolute;left:20px;top:50%;width:48px;height:48px;border-radius:50%;border:1px solid #3a3f47;background:#12161b;color:#f2efe6;font-size:22px;cursor:pointer">&lsaquo;</button>
+<figure style="margin:0;max-width:min(1200px,100%);text-align:center"><img id="lbi" style="max-height:80vh;width:auto;margin:0 auto;border-radius:12px"><figcaption id="lbc" style="margin-top:16px;color:#b8b4a8;font-family:'JetBrains Mono',monospace;font-size:13px"></figcaption></figure>
+<button id="lbn" aria-label="Next" style="position:absolute;right:20px;top:50%;width:48px;height:48px;border-radius:50%;border:1px solid #3a3f47;background:#12161b;color:#f2efe6;font-size:22px;cursor:pointer">&rsaquo;</button></div>`;
+document.body.appendChild(lb.firstElementChild);
+const lbEl = document.getElementById('lb'), lbi = document.getElementById('lbi'), lbc = document.getElementById('lbc');
+let visible = [], idx = 0, opener = null;
+function show(){ const it = visible[idx], im = it.querySelector('img'); lbi.src = im.src; lbi.alt = im.alt;
+  lbc.textContent = it.querySelector('.meta span').textContent + '  /  ' + it.dataset.cat; }
+function open(el){ visible = [...grid.querySelectorAll('.item:not([hidden])')]; idx = visible.indexOf(el); opener = el; show();
+  lbEl.style.display = 'flex'; document.body.style.overflow = 'hidden'; document.getElementById('lbx').focus(); }
+function close(){ lbEl.style.display = 'none'; document.body.style.overflow = ''; if (opener) opener.focus(); }
+function step(d){ idx = (idx + d + visible.length) % visible.length; show(); }
+document.getElementById('lbx').onclick = close;
+document.getElementById('lbp').onclick = () => step(-1);
+document.getElementById('lbn').onclick = () => step(1);
+lbEl.addEventListener('click', e => { if (e.target === lbEl) close(); });
+document.addEventListener('keydown', e => {
+  if (lbEl.style.display !== 'flex') return;
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
 
-        function handleContactSubmit(e) {
-            e.preventDefault();
-            const name = document.getElementById('senderName').value.trim();
-            const email = document.getElementById('senderEmail').value.trim();
-            const message = document.getElementById('senderMessage').value.trim();
-            const subject = encodeURIComponent(`Portfolio Enquiry from ${name}`);
-            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-            window.location.href = `mailto:bantoistvan@gmail.com?subject=${subject}&body=${body}`;
-            e.target.reset();
-        }
-
-        renderWork('all');
-    </script>
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = document.getElementById('name').value, m = document.getElementById('email').value, t = document.getElementById('msg').value;
+  location.href = 'mailto:bantoistvan@gmail.com?subject=' + encodeURIComponent('Portfolio enquiry from ' + n) +
+    '&body=' + encodeURIComponent(t + '\n\n' + n + ' (' + m + ')');
+});
+</script>
 </body>
 </html>
