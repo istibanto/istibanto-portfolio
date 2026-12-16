@@ -1,125 +1,843 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Istvan Banto — Artistic</title>
-<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
-<script src="./vendor/open-from-disk.js" data-key="76b1b37c-cdfa-42be-bd39-52c3f2cacf1c" data-page="Artistic-43gl.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
-<script src="./vendor/react.js"></script>
-<script src="./vendor/react-dom.js"></script>
-<script src="./support.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Istvan Banto — Graphic Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #111111;
+            --surface: #1b1b1b;
+            --yellow: #F7D126;
+            --light: #F5F5F2;
+            --muted: #9E9E98;
+            --border: rgba(245, 245, 242, 0.14);
+            --radius-lg: clamp(36px, 8vw, 110px);
+            --radius-md: clamp(20px, 4vw, 36px);
+            --radius-sm: 14px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--light);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(17, 17, 17, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem clamp(1rem, 3vw, 2rem);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-logo {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: 1.35rem;
+            letter-spacing: 0.08em;
+            color: var(--bg);
+            background: var(--yellow);
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: clamp(1rem, 2.5vw, 2rem);
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--yellow);
+        }
+
+        .btn-hire {
+            background: var(--yellow);
+            color: var(--bg) !important;
+            padding: 0.55rem 1.25rem;
+            border-radius: 999px;
+            font-weight: 700 !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+        }
+
+        .btn-hire:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(247, 209, 38, 0.3);
+        }
+
+        /* Hero */
+        .hero {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 3vw, 2rem) clamp(2.5rem, 5vw, 4rem);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--yellow);
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-headline-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .hero h1 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: clamp(3.8rem, 11.5vw, 9rem);
+            line-height: 0.94;
+            letter-spacing: -0.04em;
+            color: var(--light);
+        }
+
+        .hero h1 .hero-outline {
+            display: inline-block;
+            padding-left: clamp(1.25rem, 4vw, 4rem);
+            color: transparent;
+            -webkit-text-stroke: 2px var(--light);
+        }
+
+        /* Circular Monogram Emblem */
+        .hero-emblem {
+            width: clamp(110px, 16vw, 190px);
+            height: clamp(110px, 16vw, 190px);
+            border-radius: 50%;
+            border: clamp(6px, 1vw, 10px) solid var(--yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            color: var(--yellow);
+            letter-spacing: -0.04em;
+            user-select: none;
+        }
+
+        .hero-bottom-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .hero-sub {
+            max-width: 480px;
+            font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+            color: var(--muted);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--light);
+            color: var(--bg);
+            padding: 0.9rem 1.75rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--yellow);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--light);
+            padding: 0.9rem 1.75rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: 1.5px solid var(--border);
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--yellow);
+            color: var(--yellow);
+        }
+
+        /* Tilted Running Marquee Ticker */
+        .marquee-outer {
+            margin: 1.5rem -2vw 2.5rem;
+            transform: rotate(-1.6deg);
+            background: var(--yellow);
+            color: var(--bg);
+            padding: 0.95rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .marquee-track {
+            display: inline-flex;
+            animation: marquee 22s linear infinite;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+            letter-spacing: 0.01em;
+        }
+
+        .marquee-track span {
+            padding-right: 1.5rem;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Work Section */
+        #work {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 3vw, 2rem) clamp(3.5rem, 7vw, 5.5rem);
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2.75rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.75rem;
+        }
+
+        .filter-pill {
+            background: transparent;
+            color: var(--muted);
+            border: none;
+            padding: 0.4rem 0.1rem;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            font-weight: 700;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s ease;
+        }
+
+        .filter-pill:hover {
+            color: var(--light);
+        }
+
+        .filter-pill.active {
+            color: var(--yellow);
+        }
+
+        .filter-pill.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -0.8rem;
+            height: 3px;
+            background: var(--yellow);
+            border-radius: 2px;
+        }
+
+        /* Responsive Masonry Grid — preserves natural aspect ratios of every image */
+        .work-grid {
+            column-count: 3;
+            column-gap: clamp(1.25rem, 2.5vw, 2rem);
+        }
+
+        .work-card {
+            break-inside: avoid;
+            margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .work-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card-frame {
+            background: var(--surface);
+            overflow: hidden;
+            width: 100%;
+            line-height: 0;
+        }
+
+        /* Fluid asymmetric radii */
+        .shape-arch  { border-radius: var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-sm); }
+        .shape-leaf  { border-radius: var(--radius-sm) var(--radius-sm) var(--radius-lg) var(--radius-sm); }
+        .shape-pill  { border-radius: var(--radius-md); }
+        .shape-slant { border-radius: var(--radius-sm) var(--radius-lg) var(--radius-sm) var(--radius-lg); }
+
+        .card-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .work-card:hover .card-frame img {
+            transform: scale(1.03);
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.75rem;
+            margin-top: 0.85rem;
+            padding: 0 0.25rem;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 0.98rem;
+            color: var(--light);
+        }
+
+        .card-tag {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 1024px) {
+            .work-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .work-grid {
+                column-count: 1;
+            }
+
+            .hero-headline-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* About Section */
+        #about {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: clamp(3.5rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem) clamp(4.5rem, 8vw, 6.5rem);
+            border-top: 1px solid var(--border);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: clamp(2rem, 5vw, 4rem);
+            align-items: start;
+        }
+
+        .about-grid h2 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: clamp(2.3rem, 5vw, 4rem);
+            line-height: 1.02;
+            letter-spacing: -0.03em;
+        }
+
+        .about-copy p {
+            font-size: clamp(1rem, 1.5vw, 1.12rem);
+            color: #d6d6d0;
+            margin-bottom: 1.4rem;
+            line-height: 1.7;
+        }
+
+        /* Footer & Contact */
+        footer#contact {
+            background: var(--yellow);
+            color: var(--bg);
+            border-radius: clamp(24px, 4vw, 36px) clamp(24px, 4vw, 36px) 0 0;
+            padding: clamp(3.5rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem) 2.5rem;
+        }
+
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: clamp(2rem, 5vw, 3.5rem);
+            align-items: start;
+            margin-bottom: 3.5rem;
+        }
+
+        .footer-heading {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: clamp(2.8rem, 7vw, 6rem);
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.75rem;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .contact-links a {
+            color: var(--bg);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s ease;
+            word-break: break-word;
+        }
+
+        .contact-links a:hover {
+            border-bottom-color: var(--bg);
+        }
+
+        /* QR Block */
+        .qr-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(17, 17, 17, 0.08);
+            padding: 0.85rem 1.1rem;
+            border-radius: 16px;
+            max-width: 100%;
+        }
+
+        .qr-wrapper {
+            position: relative;
+            width: 84px;
+            height: 84px;
+            flex-shrink: 0;
+        }
+
+        .qr-wrapper img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .qr-monogram {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--yellow);
+            color: var(--bg);
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 2px 5px;
+            border-radius: 4px;
+            line-height: 1;
+        }
+
+        .qr-caption {
+            font-size: 0.85rem;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .qr-caption span {
+            display: block;
+            font-weight: 500;
+            opacity: 0.75;
+            font-size: 0.76rem;
+            word-break: break-all;
+        }
+
+        /* Contact Form inside Yellow Footer */
+        .footer-form {
+            background: var(--bg);
+            color: var(--light);
+            padding: clamp(1.4rem, 3vw, 2rem);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-form h3 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 1.35rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .footer-form input,
+        .footer-form textarea {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--light);
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .footer-form input:focus,
+        .footer-form textarea:focus {
+            outline: none;
+            border-color: var(--yellow);
+        }
+
+        .footer-form .btn-primary {
+            background: var(--yellow);
+            color: var(--bg);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(17, 17, 17, 0.18);
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        /* Lightbox Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 10, 10, 0.94);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(1rem, 3vw, 2rem);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 92vw;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 78vh;
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+            object-fit: contain;
+        }
+
+        .modal-caption {
+            margin-top: 0.9rem;
+            color: var(--yellow);
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .modal-close {
+            position: fixed;
+            top: 18px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            background: rgba(17, 17, 17, 0.85);
+            border: 1.5px solid var(--yellow);
+            color: var(--yellow);
+            font-size: 1.4rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease, color 0.2s ease;
+            z-index: 1001;
+        }
+
+        .modal-close:hover {
+            background: var(--yellow);
+            color: var(--bg);
+        }
+
+        @media (max-width: 860px) {
+            .about-grid,
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links a:not(.btn-hire) {
+                display: none;
+            }
+        }
+    </style>
 </head>
 <body>
-<x-dc>
-<helmet>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0}
-a{color:#f2efe6;text-decoration:none}a:hover{color:#FFD21F}
-.mono{font-family:'JetBrains Mono',monospace;font-size:13px}
-.f{position:absolute;opacity:0;pointer-events:none}
-.flt{cursor:pointer;font:800 40px 'Bricolage Grotesque',sans-serif;color:#6b7280;letter-spacing:-.02em;padding:4px 0;min-height:44px}
-.flt:hover{color:#f2efe6}
-.pg:has(#fa:checked) label[for=fa],.pg:has(#fc:checked) label[for=fc],.pg:has(#fp:checked) label[for=fp],.pg:has(#fd:checked) label[for=fd]{color:#FFD21F;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
-.pg:has(#fc:checked) .tile:not(.c),.pg:has(#fp:checked) .tile:not(.p),.pg:has(#fd:checked) .tile:not(.d){display:none}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;font:800 17px 'Bricolage Grotesque',sans-serif}
-.big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.04em;line-height:.88;margin:0}
-@media(max-width:760px){.big{font-size:25vw !important}.nl{display:none !important}.row{flex-direction:column !important}.sticker{display:none !important}}
-.tet{container-type:inline-size;width:100%}
-.tet>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;grid-auto-rows:calc((100cqw - 36px)/9 - 13.5px)}
-.tet .tile{margin:0;min-width:0;display:flex;flex-direction:column;gap:8px}
-.tet .tile [data-picture-slot]{flex:1;min-height:0;border-radius:25px;box-sizing:border-box;display:flex;align-items:flex-end;padding:18px;font:13px 'JetBrains Mono',monospace}
-.tet .tile figcaption{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:500;padding:0 4px}
-.tet .tile figcaption span:last-child{font:11px 'JetBrains Mono',monospace;color:#9aa4b2;text-transform:uppercase;letter-spacing:.06em}
-@media(max-width:760px){.tet>div{grid-template-columns:1fr;grid-auto-rows:auto}.tet .tile{grid-column:auto !important;grid-row:auto !important;height:360px}.cbox{width:100% !important}}
-:root{--yellow:#FFD21F}
-.hero-emblem{width:17px;height:17px;box-sizing:border-box;border-radius:50%;border:2px solid var(--yellow);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:7px;color:var(--yellow);letter-spacing:-.04em;user-select:none}
-.fi::placeholder{color:#9aa4b2}
-.fi{width:100%;box-sizing:border-box;background:#12161b;border:1px solid #2a323d;border-radius:10px;color:#f2efe6;padding:0 16px;font:16px system-ui,sans-serif}
-.ic{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px;color:#0b0d10 !important}
-</style>
-</helmet>
-<div class="pg" style="background:#0b0d10;color:#f2efe6;font-family:'Bricolage Grotesque',sans-serif;overflow:hidden;min-height:3560px">
-<header style="display:flex;align-items:center;justify-content:space-between;padding:20px 48px">
-<div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: row; gap: normal; justify-content: space-between; align-items: center"><div class="hero-emblem" aria-hidden="true" style="width: 52px; height: 52px; font-size: 25px; align-items: center; justify-content: center; flex-direction: row; text-align: center">IB</div></div>
-<nav class="nl mono" style="display:flex;gap:32px"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<a class="btn" href="#contact" style="background:#FFD21F;color:#0b0d10">Hire me</a>
-</header>
 
-<section style="position:relative;max-width:1344px;margin:0 auto;padding:72px 48px 96px;box-sizing:border-box">
-<div class="mono" style="color:#FFD21F;margin-bottom:24px">Graphic designer, London</div>
-<h1 class="big" style="font-size: clamp(88px,19vw,280px); position: relative">Istvan<img class="sticker" style="position: absolute; top: 114px; width: 231px; height: 231px; box-sizing: border-box; border-radius: 50%; display: block; min-width: 0; object-fit: contain; background-color: #ffd21f; left: 877px" src="./assets/eb57341313714b2e5852f30d0cd4fafe.png"></h1>
-<h1 class="big" style="font-size:clamp(88px,19vw,280px);color:transparent;-webkit-text-stroke:2px #f2efe6;padding-left:8%">Banto</h1>
+    <!-- Header -->
+    <header>
+        <div class="nav-inner">
+            <a href="#" class="brand-logo" aria-label="Istvan Banto Home">IB</a>
+            <nav class="nav-links">
+                <a href="#work">Work</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <a href="#contact" class="btn-hire">Hire me</a>
+            </nav>
+        </div>
+    </header>
 
-<div class="row" style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:56px">
-<p style="margin:0;font-size:24px;line-height:1.35;color:#b8b4a8;max-width:520px">Posters, publications and digital work that makes people stop and read.</p>
-<div style="display:flex;gap:16px"><a class="btn" href="#work" style="background:#f2efe6;color:#0b0d10">See the work</a><a class="btn" href="#contact" style="border:2px solid #3a3f47">Say hello</a></div>
-</div></section>
+    <!-- Hero -->
+    <section class="hero">
+        <span class="eyebrow">Graphic designer, London</span>
+        <div class="hero-headline-row">
+            <h1>Istvan<br><span class="hero-outline">Banto</span></h1>
+            <div class="hero-emblem" aria-hidden="true">IB</div>
+        </div>
+        <div class="hero-bottom-row">
+            <p class="hero-sub">Posters, publications and digital work that makes people stop and read.</p>
+            <div class="hero-actions">
+                <a href="#work" class="btn-primary">See the work</a>
+                <a href="#contact" class="btn-outline">Say hello</a>
+            </div>
+        </div>
+    </section>
 
-<section id="work" style="background:#FFD21F;color:#0b0d10;padding:12px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg);margin:0 -24px">
-<div class="big" style="font-size:34px;line-height:1.1;letter-spacing:-.02em">Campaigns &nbsp;✦&nbsp; Publications &nbsp;✦&nbsp; Digital &nbsp;✦&nbsp; Campaigns &nbsp;✦&nbsp; Publications &nbsp;✦&nbsp; Digital &nbsp;✦</div></section>
+    <!-- Tilted Running Marquee -->
+    <div class="marquee-outer" aria-hidden="true">
+        <div class="marquee-track">
+            <span>Campaigns &nbsp;✦&nbsp; Publications &nbsp;✦&nbsp; Digital &nbsp;✦&nbsp; Campaigns &nbsp;✦&nbsp; Publications &nbsp;✦&nbsp; Digital &nbsp;✦&nbsp;</span>
+            <span>Campaigns &nbsp;✦&nbsp; Publications &nbsp;✦&nbsp; Digital &nbsp;✦&nbsp; Campaigns &nbsp;✦&nbsp; Publications &nbsp;✦&nbsp; Digital &nbsp;✦&nbsp;</span>
+        </div>
+    </div>
 
-<section style="max-width:1344px;margin:0 auto;padding:96px 48px 120px;box-sizing:border-box">
-<div style="width:min(935px,100%);margin:0 auto">
-<div role="radiogroup" aria-label="Filter by category" style="display:flex;gap:40px;flex-wrap:wrap;margin-bottom:56px">
-<input class="f" type="radio" name="f" id="fa" checked=""><label class="flt" for="fa">All</label>
-<input class="f" type="radio" name="f" id="fc"><label class="flt" for="fc">Campaigns</label>
-<input class="f" type="radio" name="f" id="fp"><label class="flt" for="fp">Publications</label>
-<input class="f" type="radio" name="f" id="fd"><label class="flt" for="fd">Digital</label>
-</div>
-<div class="tet"><div style="gap: 10px">
-<figure class="tile c" style="grid-column:1;grid-row:1 / span 4"><div data-picture-slot="" style="background:#FFD21F;color:#0b0d10">Drop image</div><figcaption><span>Campaign poster</span><span>Campaigns</span></figcaption></figure>
-<figure class="tile p" style="grid-column:2 / span 2;grid-row:1 / span 3"><div data-picture-slot="" style="background:#1d2230;color:#9aa4b2">Drop image</div><figcaption><span>Publication</span><span>Publications</span></figcaption></figure>
-<figure class="tile d" style="grid-column:1;grid-row:5 / span 3"><div data-picture-slot="" style="background:#262033;color:#9aa4b2">Drop image</div><figcaption><span>Social set</span><span>Digital</span></figcaption></figure>
-<figure class="tile p" style="grid-column:2;grid-row:4 / span 5"><div data-picture-slot="" style="background:#1c2a22;color:#9aa4b2">Drop image</div><figcaption><span>Brand guidelines</span><span>Publications</span></figcaption></figure>
-<figure class="tile c" style="grid-column:3;grid-row:4 / span 4"><div data-picture-slot="" style="background:#2b1f26;color:#9aa4b2">Drop image</div><figcaption><span>Exhibition print</span><span>Campaigns</span></figcaption></figure>
-<figure class="tile c" style="grid-column:1;grid-row:8 / span 5"><div data-picture-slot="" style="background:#202a38;color:#9aa4b2">Drop image</div><figcaption><span>Public awareness</span><span>Campaigns</span></figcaption></figure>
-<figure class="tile p" style="grid-column:2;grid-row:9 / span 4"><div data-picture-slot="" style="background:#FFD21F;color:#0b0d10">Drop image</div><figcaption><span>Community series</span><span>Publications</span></figcaption></figure>
-<figure class="tile d" style="grid-column:3;grid-row:8 / span 5"><div data-picture-slot="" style="background:#1f2833;color:#9aa4b2">Drop image</div><figcaption><span>Poster series</span><span>Digital</span></figcaption></figure>
-</div></div>
-</div></section>
+    <!-- Portfolio Section -->
+    <section id="work">
+        <div class="filter-bar" role="tablist" aria-label="Filter portfolio work">
+            <button class="filter-pill active" data-filter="all">All</button>
+            <button class="filter-pill" data-filter="campaigns">Campaigns</button>
+            <button class="filter-pill" data-filter="publications">Publications</button>
+            <button class="filter-pill" data-filter="digital">Digital</button>
+        </div>
 
+        <div class="work-grid" id="workGrid"></div>
+    </section>
 
-<section id="about" style="max-width:1344px;margin:0 auto;padding:40px 48px 120px;box-sizing:border-box">
-<div class="row" style="display:flex;gap:96px;align-items:flex-start">
-<h2 class="big" style="flex:1;font-size:72px;line-height:.95">Clear ideas, carefully made.</h2>
-<div style="flex:1;font-size:20px;line-height:1.6;color:#b8b4a8;font-family:system-ui,sans-serif">
-<p style="margin: 0 0 20px; font-size: 24px">Junior graphic designer finishing a BA (Hons) at London College of Contemporary Arts, with a final major advertisement project underway.</p>
-<p style="margin: 0; font-size: 24px">Experience across publications, digital assets and campaign posters, from brief to finished piece, always within brand guidelines.</p></div>
-</div></section>
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-grid">
+            <h2>Clear ideas,<br>carefully made.</h2>
+            <div class="about-copy">
+                <p>Graphic designer holding a BA (Hons) in Graphic Design from the London College of Contemporary Arts (LCCA), creating clear and engaging visual communications across print and digital media.</p>
+                <p>Experience across publications, digital assets and campaign posters, from initial brief and concept development to finished piece, always within established brand guidelines.</p>
+            </div>
+        </div>
+    </section>
 
-<section id="contact" style="background:#FFD21F;color:#0b0d10;border-radius:48px 48px 0 0;padding:96px 48px 48px">
-<div data-dc-group="" style="box-sizing: border-box"><div style="max-width: 1248px; margin: 0 auto; height: 653px">
-<div class="row" style="display: flex; gap: 64px; align-items: flex-start; justify-content: space-between; height: 619px">
-<div style="flex: 1; min-width: 0; position: relative; height: 544px">
-<h2 class="big" style="padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; font-size: 172px; height: 305px; width: 815px">Let’s make something.</h2>
+    <!-- Footer & Contact -->
+    <footer id="contact">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div>
+                    <h2 class="footer-heading">Let’s make<br>something.</h2>
+                    <div class="contact-links">
+                        <a href="mailto:bantoistvan@gmail.com">bantoistvan@gmail.com</a>
+                        <a href="tel:+447759425312">+44 7759 425312</a>
+                        <a href="https://linkedin.com/in/istibanto" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://instagram.com/istibanto" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    </div>
 
-<div style="box-sizing: border-box; display: flex; flex-direction: row; width: 770px; height: 75px; background-color: #ffe488; border-radius: 14px; position: static; justify-content: flex-start; align-items: center"><div style="display: flex; gap: 32px; flex-wrap: wrap; margin-top: 32px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; width: 485px; align-items: center">
+                    <div class="qr-box">
+                        <div class="qr-wrapper">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=F7D126&color=111111&data=https://istibanto.github.io/istibanto-portfolio/" alt="QR code linking to Istvan Banto portfolio">
+                            <div class="qr-monogram">IB</div>
+                        </div>
+                        <div class="qr-caption">
+                            Scan to open live portfolio
+                            <span>istibanto.github.io/istibanto-portfolio</span>
+                        </div>
+                    </div>
+                </div>
 
-</div><div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: row; justify-content: flex-start; align-items: center; width: 747px; gap: 35px"><a href="mailto:bantoistvan@gmail.com" style="color: #0b0d10; width: 431px; height: 20px; display: flex; justify-content: flex-start; align-items: center; font-weight: 800; font-size: 36px">bantoistvan@gmail.com</a><a href="tel:+447759425312" style="color: #0b0d10; width: 406px; height: 66px; display: flex; justify-content: flex-start; align-items: center; font-size: 36px; text-align: left">+44 7759 425312</a></div>
-</div><div class="row" style="display: flex; gap: 40px; align-items: center; margin-top: 36px; position: relative; height: 128px">
-<a href="https://istibanto.github.io/istibanto-portfolio" aria-label="Open the live portfolio" style="display: flex; gap: 16px; align-items: center; background: rgba(255,255,255,.4); border-radius: 18px; padding: 14px 20px 14px 14px; color: #0b0d10; width: 394px; height: 84px; position: relative; padding-right: 14px">
-<svg width="104" height="104" viewBox="-2 -2 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for istibanto.github.io/istibanto-portfolio"><path fill="#0b0d10" d="M0 0h7v1h-7zM9 0h1v1h-1zM13 0h1v1h-1zM16 0h1v1h-1zM19 0h2v1h-2zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h5v1h-5zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM14 2h3v1h-3zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h1v1h-1zM13 3h1v1h-1zM15 3h3v1h-3zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM12 4h2v1h-2zM16 4h1v1h-1zM18 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM14 5h2v1h-2zM17 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h5v1h-5zM6 8h5v1h-5zM12 8h3v1h-3zM17 8h2v1h-2zM20 8h2v1h-2zM23 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM0 9h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM14 9h1v1h-1zM16 9h9v1h-9zM28 9h1v1h-1zM2 10h1v1h-1zM4 10h4v1h-4zM9 10h1v1h-1zM11 10h2v1h-2zM15 10h3v1h-3zM20 10h2v1h-2zM23 10h2v1h-2zM1 11h1v1h-1zM3 11h1v1h-1zM8 11h4v1h-4zM15 11h1v1h-1zM18 11h1v1h-1zM21 11h2v1h-2zM25 11h1v1h-1zM27 11h1v1h-1zM2 12h1v1h-1zM5 12h5v1h-5zM11 12h5v1h-5zM17 12h1v1h-1zM19 12h1v1h-1zM25 12h2v1h-2zM0 13h5v1h-5zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h2v1h-2zM16 13h9v1h-9zM28 13h1v1h-1zM0 14h8v1h-8zM13 14h3v1h-3zM18 14h1v1h-1zM20 14h2v1h-2zM24 14h3v1h-3zM0 15h2v1h-2zM3 15h3v1h-3zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM19 15h2v1h-2zM23 15h2v1h-2zM27 15h1v1h-1zM4 16h1v1h-1zM6 16h10v1h-10zM17 16h1v1h-1zM23 16h1v1h-1zM25 16h2v1h-2zM0 17h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM16 17h9v1h-9zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM6 18h2v1h-2zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h3v1h-3zM22 18h2v1h-2zM26 18h1v1h-1zM0 19h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM19 19h4v1h-4zM24 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM3 20h4v1h-4zM8 20h1v1h-1zM10 20h5v1h-5zM17 20h8v1h-8zM26 20h3v1h-3zM8 21h4v1h-4zM14 21h1v1h-1zM16 21h3v1h-3zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h3v1h-3zM12 22h1v1h-1zM14 22h2v1h-2zM17 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h2v1h-2zM15 23h2v1h-2zM20 23h1v1h-1zM24 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h8v1h-8zM20 24h5v1h-5zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h4v1h-4zM16 25h5v1h-5zM23 25h1v1h-1zM25 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h2v1h-2zM13 26h4v1h-4zM18 26h3v1h-3zM22 26h6v1h-6zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h4v1h-4zM20 27h1v1h-1zM23 27h3v1h-3zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h8v1h-8zM19 28h1v1h-1zM21 28h1v1h-1zM26 28h1v1h-1z"></path></svg>
-<span style="display: flex; flex-direction: column; gap: 6px; max-width: 260px; width: 260px; height: 50px; justify-content: center"><span style="font-weight: 800; font-size: 18px; line-height: 1.15; width: 243px; height: 19px">Scan to open live portfolio</span><span class="mono" style="font-size: 11px; word-break: break-all; width: 273px">istibanto.github.io/istibanto-portfolio</span></span></a>
-<div style="display: flex; gap: 40px; justify-content: space-around; flex: 1; min-width: 200px; width: 272px; height: 112px; position: relative">
-<div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: row; gap: 40px; justify-content: space-around; align-items: normal; height: 112px"><a class="ic" href="https://instagram.com/istibanto" aria-label="Instagram @istibanto" style="background-color: #FFE488; border-radius: 18px; width: 112px; height: 112px; box-sizing: border-box; justify-content: center"><div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; justify-content: center; align-items: center; height: 90px"><div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; justify-content: center; align-items: center; height: 90px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b0d10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 112px; height: 75px"><rect x="3" y="3" width="18" height="18" rx="4"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r=".6" fill="#0b0d10"></circle></svg><span class="mono" style="width: 112px; height: 15px; font-size: 12px; text-align: center">@istibanto</span></div></div></a></div>
-<a class="ic" href="https://linkedin.com/in/istibanto" aria-label="LinkedIn istibanto" style="background-color: #FFE488; border-radius: 18px; width: 112px; height: 112px; box-sizing: border-box; justify-content: center"><div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; justify-content: center; align-items: center"><div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; justify-content: center; align-items: center; height: 112px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b0d10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 112px; height: 68px"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 11v5"></path><circle cx="8" cy="8" r=".6" fill="#0b0d10"></circle><path d="M12 16v-5M12 13c0-1.6 1.1-2.2 2.3-2.2s2 .9 2 2.3V16"></path></svg><span class="mono" style="width: 112px; height: 15px; font-size: 12px; text-align: center">/istibanto</span></div></div></a></div>
-</div></div>
-<form class="cbox" style="width: 400px; max-width: 100%; flex: 0 0 auto; box-sizing: border-box; background: #0b0d10; color: #f2efe6; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px; height: 577px">
-<h3 style="margin:0 0 4px;font-size:20px;font-weight:800">Send a quick message</h3>
-<input class="fi" type="text" aria-label="Your name" placeholder="Your name" style="height:48px">
-<input class="fi" type="email" aria-label="Your email" placeholder="Your email" style="height:48px">
-<textarea class="fi" aria-label="Your message" placeholder="Tell me about your project or role..." style="height: 320px; padding: 12px 16px; resize: vertical"></textarea>
-<button type="button" class="btn" style="background:#FFD21F;color:#0b0d10;justify-content:center;border:0;cursor:pointer">Send message</button></form>
-</div>
-<div data-dc-group="" style="box-sizing: border-box"><span>© 2026 Istvan Banto</span><span>Designed &amp; coded by IB</span></div>
-</div></div></section>
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
-class Component extends DCLogic {
-renderVals() { return {}; }
-}
-</script>
+                <form class="footer-form" id="contactForm" onsubmit="handleContactSubmit(event)">
+                    <h3>Send a quick message</h3>
+                    <input type="text" id="senderName" name="name" placeholder="Your name" required>
+                    <input type="email" id="senderEmail" name="email" placeholder="Your email" required>
+                    <textarea id="senderMessage" name="message" rows="4" placeholder="Tell me about your project or role..." required></textarea>
+                    <button type="submit" class="btn-primary">Send message</button>
+                </form>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Istvan Banto</span>
+                <span>Designed &amp; coded by IB</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="modal" id="imageModal" role="dialog" aria-modal="true">
+        <button class="modal-close" onclick="closeModal()" aria-label="Close preview">✕</button>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div class="modal-caption" id="modalCaption"></div>
+        </div>
+    </div>
+
+    <script>
+        const projects = [
+            { img: 'imgs/img-00000.jpg', title: 'Campaign poster',     category: 'campaigns',    shape: 'shape-arch' },
+            { img: 'imgs/img-00001.jpg', title: 'Publication',         category: 'publications', shape: 'shape-leaf' },
+            { img: 'imgs/img-00002.jpg', title: 'Digital asset',       category: 'digital',      shape: 'shape-pill' },
+            { img: 'imgs/img-00003.jpg', title: 'Social set',          category: 'digital',      shape: 'shape-slant' },
+            { img: 'imgs/img-00004.jpg', title: 'Public awareness',    category: 'campaigns',    shape: 'shape-arch' },
+            { img: 'imgs/img-00005.jpg', title: 'Brand guidelines',    category: 'publications', shape: 'shape-leaf' },
+            { img: 'imgs/img-00006.jpg', title: 'Print booklet',       category: 'publications', shape: 'shape-pill' },
+            { img: 'imgs/img-00007.jpg', title: 'Community series',    category: 'campaigns',    shape: 'shape-slant' },
+            { img: 'imgs/img-00008.jpg', title: 'Visual identity',     category: 'campaigns',    shape: 'shape-arch' },
+            { img: 'imgs/img-00009.jpg', title: 'Editorial layout',    category: 'publications', shape: 'shape-leaf' },
+            { img: 'imgs/img-00010.jpg', title: 'Interactive UI',      category: 'digital',      shape: 'shape-pill' },
+            { img: 'imgs/img-00011.jpg', title: 'Exhibition print',    category: 'campaigns',    shape: 'shape-slant' },
+            { img: 'imgs/img-00012.jpg', title: 'Magazine spread',     category: 'publications', shape: 'shape-arch' },
+            { img: 'imgs/img-00013.jpg', title: 'Web campaign',        category: 'digital',      shape: 'shape-leaf' },
+            { img: 'imgs/img-00014.jpg', title: 'Poster series',       category: 'campaigns',    shape: 'shape-pill' }
+        ];
+
+        const workGrid = document.getElementById('workGrid');
+
+        function renderWork(filter = 'all') {
+            workGrid.innerHTML = '';
+            const filtered = filter === 'all'
+                ? projects
+                : projects.filter(p => p.category === filter);
+
+            filtered.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'work-card';
+                card.onclick = () => openModal(item.img, item.title);
+                card.innerHTML = `
+                    <div class="card-frame ${item.shape}">
+                        <img src="${item.img}" alt="${item.title}" loading="lazy">
+                    </div>
+                    <div class="card-meta">
+                        <span class="card-title">${item.title}</span>
+                        <span class="card-tag">${item.category}</span>
+                    </div>
+                `;
+                workGrid.appendChild(card);
+            });
+        }
+
+        document.querySelectorAll('.filter-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderWork(btn.dataset.filter);
+            });
+        });
+
+        function openModal(src, title) {
+            const modal = document.getElementById('imageModal');
+            document.getElementById('modalImage').src = src;
+            document.getElementById('modalCaption').textContent = title;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target.id === 'imageModal') closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            const email = document.getElementById('senderEmail').value.trim();
+            const message = document.getElementById('senderMessage').value.trim();
+            const subject = encodeURIComponent(`Portfolio Enquiry from ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+            window.location.href = `mailto:bantoistvan@gmail.com?subject=${subject}&body=${body}`;
+            e.target.reset();
+        }
+
+        renderWork('all');
+    </script>
 </body>
 </html>
