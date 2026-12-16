@@ -35,7 +35,7 @@ img{max-width:100%;display:block}
 /* Header */
 header{position:sticky;top:0;z-index:20;background:rgba(11,13,16,.85);backdrop-filter:blur(8px)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
-.brand img{height:36px;width:auto}
+.hero-emblem{width:17px;height:17px;box-sizing:border-box;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--display);font-weight:800;font-size:7px;color:var(--accent);letter-spacing:-.04em;user-select:none}
 nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;cursor:pointer;font:800 16px var(--display);border:2px solid transparent;transition:transform .15s}
 .btn:hover{transform:translateY(-1px)}
@@ -55,8 +55,8 @@ nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
 .cta{display:flex;gap:16px;flex-wrap:wrap}
 
 /* Marquee */
-.marquee{background:var(--accent);color:var(--accent-ink);padding:18px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg);margin:0 -24px}
-.marquee-track{display:inline-block;font-size:clamp(28px,4vw,56px);animation:scroll 28s linear infinite}
+.marquee{background:var(--accent);color:var(--accent-ink);padding:11px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg);margin:0 -24px}
+.marquee-track{display:inline-block;font-size:clamp(20px,2.4vw,34px);animation:scroll 28s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
@@ -67,14 +67,14 @@ nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
 .chip:hover{color:var(--text)}
 .chip[aria-pressed="true"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
 .grid{display:grid;grid-auto-flow:dense;width:min(935px,100%);margin:0 auto}
-.item{position:relative;display:block;border:0;background:none;padding:0;margin:0;min-width:0;text-align:left;cursor:zoom-in;color:inherit}
-.item .ph{position:absolute;inset:0;overflow:hidden;border-radius:30px;background:var(--surface)}
+.item{display:flex;flex-direction:column;gap:8px;border:0;background:none;padding:0;margin:0;min-width:0;text-align:left;cursor:zoom-in;color:inherit}
+.item .ph{flex:1;min-height:0;overflow:hidden;border-radius:25px;background:var(--surface)}
 .item img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .item:hover img{transform:scale(1.04)}
-.item .cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.7));font:500 15px var(--display);opacity:0;transition:opacity .2s}
-.item:hover .cap,.item:focus-visible .cap{opacity:1}
+.item .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 4px;height:26px;font:500 15px var(--display)}
+.item .meta span:last-child{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .item[hidden]{display:none}
-@media(hover:none){.item .cap{opacity:1}}
+@media(max-width:640px){.grid{grid-template-columns:1fr !important;grid-auto-rows:auto !important}.item{grid-column:auto !important;grid-row:auto !important;height:360px}}
 
 /* About */
 #about{padding:40px 0 120px}
@@ -85,9 +85,27 @@ nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
 
 /* Contact */
 #contact{background:var(--accent);color:var(--accent-ink);border-radius:48px 48px 0 0;padding:96px 0 48px}
-#contact h2{font-size:clamp(56px,11vw,160px)}
-.contact-links{display:flex;gap:clamp(20px,4vw,48px);justify-content:space-between;flex-wrap:wrap;margin-top:64px;font-size:clamp(18px,2.4vw,28px);font-weight:800;font-family:var(--display)}
-.contact-foot{font-family:var(--mono);margin-top:96px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px}
+#contact a:hover{color:var(--accent-ink);opacity:.7}
+.c-row{display:flex;gap:64px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.c-left{flex:1 1 520px;min-width:0}
+#contact h2{font-size:clamp(48px,6vw,84px)}
+.c-links{display:flex;gap:32px;flex-wrap:wrap;margin-top:32px;font:800 20px var(--display);letter-spacing:-.01em}
+.c-social{display:flex;gap:40px;align-items:center;flex-wrap:wrap;margin-top:36px}
+.qr{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.4);border-radius:18px;padding:14px 20px 14px 14px}
+.qr svg{width:104px;height:104px;flex:none}
+.qr b{display:block;font:800 17px/1.15 var(--display);margin-bottom:4px}
+.qr small{display:block;font:11px var(--mono);word-break:break-all;max-width:190px}
+.icons{display:flex;gap:40px;justify-content:space-around;flex:1;min-width:200px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px}
+.ic span{font:13px var(--mono)}
+.cbox{width:400px;max-width:100%;background:var(--bg);color:var(--text);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.cbox h3{margin:0 0 4px;font:800 20px var(--display)}
+.cbox input,.cbox textarea{width:100%;background:var(--surface);border:1px solid #2a323d;border-radius:10px;color:var(--text);padding:0 16px;font:16px var(--sans)}
+.cbox input{height:48px}
+.cbox textarea{height:112px;padding:12px 16px;resize:vertical}
+.cbox ::placeholder{color:var(--muted)}
+.cbox .btn{background:var(--accent);color:var(--accent-ink);justify-content:center}
+.contact-foot{font-family:var(--mono);margin-top:64px;padding-top:24px;border-top:1px solid rgba(11,13,16,.25);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px}
 
 @media(max-width:760px){nav{display:none}.sticker{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
@@ -97,9 +115,7 @@ nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Istvan Banto, home">
-      <img src="imgs/log.png" alt="" onerror="this.replaceWith(document.createTextNode('IB'))">
-    </a>
+    <a class="brand" href="#top" aria-label="Istvan Banto, home"><div class="hero-emblem" aria-hidden="true">IB</div></a>
     <nav aria-label="Main">
       <a href="#portfolio">Work</a>
       <a href="#about">About</a>
@@ -143,14 +159,33 @@ nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
 
   <section id="contact">
     <div class="wrap">
-      <h2 class="big">Let's make something.</h2>
-      <div class="contact-links">
-        <a href="mailto:bantoistvan@gmail.com">bantoistvan@gmail.com</a>
-        <a href="tel:+447759425312">+44 7759 425312</a>
-        <a href="https://linkedin.com/in/istibanto" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://instagram.com/istibanto" target="_blank" rel="noopener">Instagram</a>
+      <div class="c-row">
+        <div class="c-left">
+          <h2 class="big">Let's make something.</h2>
+          <div class="c-links">
+            <a href="mailto:bantoistvan@gmail.com">bantoistvan@gmail.com</a>
+            <a href="tel:+447759425312">+44 7759 425312</a>
+          </div>
+          <div class="c-social">
+            <a class="qr" href="https://istibanto.github.io/istibanto-portfolio" aria-label="Open the live portfolio">
+              <svg viewBox="-2 -2 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for istibanto.github.io/istibanto-portfolio"><path fill="#0b0d10" d="M0 0h7v1h-7zM9 0h1v1h-1zM13 0h1v1h-1zM16 0h1v1h-1zM19 0h2v1h-2zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h5v1h-5zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM14 2h3v1h-3zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h1v1h-1zM13 3h1v1h-1zM15 3h3v1h-3zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM12 4h2v1h-2zM16 4h1v1h-1zM18 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM14 5h2v1h-2zM17 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h5v1h-5zM6 8h5v1h-5zM12 8h3v1h-3zM17 8h2v1h-2zM20 8h2v1h-2zM23 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM0 9h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM14 9h1v1h-1zM16 9h9v1h-9zM28 9h1v1h-1zM2 10h1v1h-1zM4 10h4v1h-4zM9 10h1v1h-1zM11 10h2v1h-2zM15 10h3v1h-3zM20 10h2v1h-2zM23 10h2v1h-2zM1 11h1v1h-1zM3 11h1v1h-1zM8 11h4v1h-4zM15 11h1v1h-1zM18 11h1v1h-1zM21 11h2v1h-2zM25 11h1v1h-1zM27 11h1v1h-1zM2 12h1v1h-1zM5 12h5v1h-5zM11 12h5v1h-5zM17 12h1v1h-1zM19 12h1v1h-1zM25 12h2v1h-2zM0 13h5v1h-5zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h2v1h-2zM16 13h9v1h-9zM28 13h1v1h-1zM0 14h8v1h-8zM13 14h3v1h-3zM18 14h1v1h-1zM20 14h2v1h-2zM24 14h3v1h-3zM0 15h2v1h-2zM3 15h3v1h-3zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM19 15h2v1h-2zM23 15h2v1h-2zM27 15h1v1h-1zM4 16h1v1h-1zM6 16h10v1h-10zM17 16h1v1h-1zM23 16h1v1h-1zM25 16h2v1h-2zM0 17h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM16 17h9v1h-9zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM6 18h2v1h-2zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h3v1h-3zM22 18h2v1h-2zM26 18h1v1h-1zM0 19h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM19 19h4v1h-4zM24 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM3 20h4v1h-4zM8 20h1v1h-1zM10 20h5v1h-5zM17 20h8v1h-8zM26 20h3v1h-3zM8 21h4v1h-4zM14 21h1v1h-1zM16 21h3v1h-3zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h3v1h-3zM12 22h1v1h-1zM14 22h2v1h-2zM17 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h2v1h-2zM15 23h2v1h-2zM20 23h1v1h-1zM24 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h8v1h-8zM20 24h5v1h-5zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h4v1h-4zM16 25h5v1h-5zM23 25h1v1h-1zM25 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h2v1h-2zM13 26h4v1h-4zM18 26h3v1h-3zM22 26h6v1h-6zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h4v1h-4zM20 27h1v1h-1zM23 27h3v1h-3zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h8v1h-8zM19 28h1v1h-1zM21 28h1v1h-1zM26 28h1v1h-1z"/></svg>
+              <span><b>Scan to open live portfolio</b><small>istibanto.github.io/istibanto-portfolio</small></span>
+            </a>
+            <div class="icons">
+              <a class="ic" href="https://instagram.com/istibanto" target="_blank" rel="noopener" aria-label="Instagram @istibanto"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b0d10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="#0b0d10"/></svg><span>@istibanto</span></a>
+              <a class="ic" href="https://linkedin.com/in/istibanto" target="_blank" rel="noopener" aria-label="LinkedIn istibanto"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b0d10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5"/><circle cx="8" cy="8" r=".6" fill="#0b0d10"/><path d="M12 16v-5M12 13c0-1.6 1.1-2.2 2.3-2.2s2 .9 2 2.3V16"/></svg><span>/in/istibanto</span></a>
+            </div>
+          </div>
+        </div>
+        <form class="cbox" id="form">
+          <h3>Send a quick message</h3>
+          <input id="name" type="text" aria-label="Your name" placeholder="Your name" required>
+          <input id="email" type="email" aria-label="Your email" placeholder="Your email" required>
+          <textarea id="msg" aria-label="Your message" placeholder="Tell me about your project or role..." required></textarea>
+          <button class="btn" type="submit">Send message</button>
+        </form>
       </div>
-      <div class="contact-foot"><span>&copy; 2026 Istvan Banto. All rights reserved.</span><span>Designed &amp; coded by IB</span></div>
+      <div class="contact-foot"><span>&copy; 2026 Istvan Banto</span><span>Designed &amp; coded by IB</span></div>
     </div>
   </section>
 </main>
@@ -187,7 +222,8 @@ const IMG_FOLDER = "imgs/";
 const grid = document.getElementById('grid');
 const filtersEl = document.getElementById('filters');
 const LOOKAHEAD = 8;   /* how many upcoming photos may be swapped in to fill a gap. Set to 1 to keep your exact order. */
-const GAP = 12;
+const GAP = 18;   /* space between photos, in px */
+const CAP = 34;   /* height of the title line under each photo */
 let current = 'All';
 
 const cats = [...new Set(WORK.map(w => w[2]))];
@@ -208,7 +244,9 @@ const loads = WORK.map(([file, title, cat]) => {
   const img = new Image();
   img.alt = title + ', ' + cat; img.src = IMG_FOLDER + file;
   const ph = document.createElement('div'); ph.className = 'ph'; ph.appendChild(img);
-  const cap = document.createElement('span'); cap.className = 'cap'; cap.textContent = title;
+  const cap = document.createElement('div'); cap.className = 'meta';
+  cap.innerHTML = '<span></span><span></span>';
+  cap.children[0].textContent = title; cap.children[1].textContent = cat;
   b.append(ph, cap);
   b.onclick = () => open(b);
   grid.appendChild(b);
@@ -221,7 +259,8 @@ const loads = WORK.map(([file, title, cat]) => {
 /* Tetris packing: every photo gets a cell shaped like the photo (portrait or landscape),
    and the next photo goes wherever it leaves the smallest gap. */
 function layout(){
-  const W = grid.clientWidth, cols = W < 640 ? 2 : 3;
+  const W = grid.clientWidth, cols = 3;
+  if (W < 640){ grid.querySelectorAll('.item').forEach(i => { i.style.gridColumn = i.style.gridRow = ''; }); return; }
   const c = (W - GAP * (cols - 1)) / cols, r = Math.max(20, Math.round(c / 6));
   grid.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
   grid.style.gridAutoRows = r + 'px';
@@ -230,7 +269,7 @@ function layout(){
     const ratio = +it.dataset.ratio || 1;
     const w = ratio > 1.25 ? 2 : 1;
     const cellW = w * c + (w - 1) * GAP;
-    const n = Math.max(2, Math.round((cellW / ratio + GAP) / (r + GAP)));
+    const n = Math.max(3, Math.round((cellW / ratio + CAP + GAP) / (r + GAP)));
     return {it, w, n};
   });
   const h = Array(cols).fill(0);
@@ -270,7 +309,7 @@ document.body.appendChild(lb.firstElementChild);
 const lbEl = document.getElementById('lb'), lbi = document.getElementById('lbi'), lbc = document.getElementById('lbc');
 let visible = [], idx = 0, opener = null;
 function show(){ const it = visible[idx], im = it.querySelector('img'); lbi.src = im.src; lbi.alt = im.alt;
-  lbc.textContent = it.querySelector('.cap').textContent + '  /  ' + it.dataset.cat; }
+  lbc.textContent = it.querySelector('.meta span').textContent + '  /  ' + it.dataset.cat; }
 function open(el){ visible = [...grid.querySelectorAll('.item:not([hidden])')]; idx = visible.indexOf(el); opener = el; show();
   lbEl.style.display = 'flex'; document.body.style.overflow = 'hidden'; document.getElementById('lbx').focus(); }
 function close(){ lbEl.style.display = 'none'; document.body.style.overflow = ''; if (opener) opener.focus(); }
@@ -286,6 +325,12 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') step(1);
 });
 
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = document.getElementById('name').value, m = document.getElementById('email').value, t = document.getElementById('msg').value;
+  location.href = 'mailto:bantoistvan@gmail.com?subject=' + encodeURIComponent('Portfolio enquiry from ' + n) +
+    '&body=' + encodeURIComponent(t + '\n\n' + n + ' (' + m + ')');
+});
 </script>
 </body>
 </html>
