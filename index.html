@@ -441,7 +441,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 1rem 2rem;
-            margin-bottom: 2.25rem;
+            margin-bottom: 2rem;
         }
 
         .contact-links a {
@@ -458,7 +458,14 @@
             border-bottom-color: var(--bg);
         }
 
-        /* QR Block */
+        /* QR & Square Social Cards Row */
+        .footer-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            gap: 0.9rem;
+        }
+
         .qr-box {
             display: inline-flex;
             align-items: center;
@@ -510,6 +517,41 @@
             opacity: 0.75;
             font-size: 0.76rem;
             word-break: break-all;
+        }
+
+        /* Square Social Cards (@istibanto / /istibanto) */
+        .social-cards {
+            display: flex;
+            gap: 0.9rem;
+        }
+
+        .social-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            min-width: 104px;
+            padding: 0.85rem 0.95rem;
+            background: rgba(17, 17, 17, 0.08);
+            color: var(--bg);
+            text-decoration: none;
+            border-radius: 16px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .social-card svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .social-card:hover {
+            background: var(--bg);
+            color: var(--yellow);
+            transform: translateY(-2px);
         }
 
         /* Contact Form inside Yellow Footer */
@@ -716,14 +758,36 @@
                         <a href="https://instagram.com/istibanto" target="_blank" rel="noopener noreferrer">Instagram</a>
                     </div>
 
-                    <div class="qr-box">
-                        <div class="qr-wrapper">
-                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=F7D126&color=111111&data=https://istibanto.github.io/istibanto-portfolio/" alt="QR code linking to Istvan Banto portfolio">
-                            <div class="qr-monogram">IB</div>
+                    <div class="footer-badges">
+                        <div class="qr-box">
+                            <div class="qr-wrapper">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=F7D126&color=111111&data=https://istibanto.github.io/istibanto-portfolio/" alt="QR code linking to Istvan Banto portfolio">
+                                <div class="qr-monogram">IB</div>
+                            </div>
+                            <div class="qr-caption">
+                                Scan to open live portfolio
+                                <span>istibanto.github.io/istibanto-portfolio</span>
+                            </div>
                         </div>
-                        <div class="qr-caption">
-                            Scan to open live portfolio
-                            <span>istibanto.github.io/istibanto-portfolio</span>
+
+                        <div class="social-cards">
+                            <a href="https://instagram.com/istibanto" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="Instagram @istibanto">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                                <span>@istibanto</span>
+                            </a>
+
+                            <a href="https://linkedin.com/in/istibanto" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="LinkedIn /istibanto">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                    <rect x="2" y="9" width="4" height="12"></rect>
+                                    <circle cx="4" cy="4" r="2"></circle>
+                                </svg>
+                                <span>/istibanto</span>
+                            </a>
                         </div>
                     </div>
                 </div>
