@@ -67,7 +67,7 @@ nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
 .chip{background:none;border:0;cursor:pointer;font:800 clamp(22px,calc(4*var(--vw)),40px) var(--display);letter-spacing:-.02em;color:#6b7280;padding:4px 0;min-height:44px}
 .chip:hover{color:var(--text)}
 .chip[aria-pressed="true"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
-.grid{display:grid;grid-auto-flow:dense;width:min(935px,100%);margin:0 auto}
+.grid{display:grid;grid-auto-flow:dense;width:min(1240px,100%);margin:0 auto}
 .item{display:flex;flex-direction:column;gap:8px;border:0;background:none;padding:0;margin:0;min-width:0;text-align:left;cursor:zoom-in;color:inherit}
 .item .ph{flex:1;min-height:0;overflow:hidden;border-radius:25px;background:var(--surface)}
 .item img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
@@ -88,7 +88,7 @@ nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
 #contact a:hover{color:var(--accent-ink);opacity:.7}
 .c-row{display:flex;gap:64px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .c-left{flex:1 1 520px;min-width:0}
-#contact h2{font-size:clamp(56px,calc(11.9*var(--vw)),172px);overflow-wrap:break-word}
+#contact h2{font-size:clamp(56px,calc(8.3*var(--vw)),120px);overflow-wrap:break-word}
 .c-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 35px;margin-top:32px;padding:14px 24px;max-width:770px;background:#FFE488;border-radius:14px;font:800 clamp(18px,calc(2.4*var(--vw)),34px) var(--display);letter-spacing:-.01em}
 .c-social{display:flex;gap:40px;align-items:center;flex-wrap:wrap;margin-top:36px}
 .qr{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.4);border-radius:18px;padding:14px;width:394px;max-width:100%}
@@ -226,7 +226,7 @@ const IMG_FOLDER = "imgs/";
 const grid = document.getElementById('grid');
 const filtersEl = document.getElementById('filters');
 const LOOKAHEAD = 8;   /* how many upcoming photos may be swapped in to fill a gap. Set to 1 to keep your exact order. */
-const GAP = 18;   /* space between photos, in px */
+const GAP = 10;   /* space between photos, in px */
 const CAP = 34;   /* height of the title line under each photo */
 let current = 'All';
 
