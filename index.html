@@ -19,6 +19,7 @@
   --display:'Bricolage Grotesque',system-ui,sans-serif;
   --sans:system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,monospace;
+  --vw:1vw; --inv:1;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -27,7 +28,7 @@ a{color:inherit;text-decoration:none}
 a:hover{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 img{max-width:100%;display:block}
-.wrap{max-width:1344px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.wrap{max-width:1344px;margin:0 auto;padding:0 clamp(20px,calc(4*var(--vw)),48px)}
 .mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
 .tag{font-family:var(--mono);font-size:13px;color:var(--accent)}
 .big{font-family:var(--display);font-weight:800;letter-spacing:-.04em;line-height:.88;margin:0}
@@ -45,10 +46,10 @@ nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
 .btn.ghost:hover{border-color:var(--accent)}
 
 /* Hero */
-.hero{position:relative;padding:clamp(56px,8vw,72px) 0 clamp(64px,8vw,96px)}
-.hero h1{font-size:clamp(70px,19vw,280px)}
+.hero{position:relative;padding:clamp(56px,calc(8*var(--vw)),72px) 0 clamp(64px,calc(8*var(--vw)),96px)}
+.hero h1{font-size:clamp(70px,calc(19*var(--vw)),280px)}
 .hero h1.outline{color:transparent;-webkit-text-stroke:2px var(--text);padding-left:8%}
-.sticker{position:absolute;right:clamp(16px,6vw,64px);top:clamp(90px,16vw,150px);width:clamp(120px,16vw,200px);height:clamp(120px,16vw,200px);box-sizing:border-box;padding:16px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sticker{position:absolute;right:clamp(16px,calc(6*var(--vw)),64px);top:clamp(90px,calc(16*var(--vw)),150px);width:clamp(120px,calc(16*var(--vw)),200px);height:clamp(120px,calc(16*var(--vw)),200px);box-sizing:border-box;padding:16px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .sticker img{width:100%;height:100%;object-fit:contain}
 .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:56px;flex-wrap:wrap}
 .hero-row p{margin:0;font-size:22px;line-height:1.4;color:var(--muted);max-width:520px}
@@ -56,14 +57,14 @@ nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
 
 /* Marquee */
 .marquee{background:var(--accent);color:var(--accent-ink);padding:11px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg);margin:0 -24px}
-.marquee-track{display:inline-block;font-size:clamp(20px,2.4vw,34px);animation:scroll 28s linear infinite}
+.marquee-track{display:inline-block;font-size:clamp(20px,calc(2.4*var(--vw)),34px);animation:scroll 28s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* Work */
 #portfolio{padding:96px 0 120px}
-.filters{display:flex;gap:clamp(16px,4vw,40px);flex-wrap:wrap;margin-bottom:56px}
-.chip{background:none;border:0;cursor:pointer;font:800 clamp(22px,4vw,40px) var(--display);letter-spacing:-.02em;color:#6b7280;padding:4px 0;min-height:44px}
+.filters{display:flex;gap:clamp(16px,calc(4*var(--vw)),40px);flex-wrap:wrap;margin-bottom:56px}
+.chip{background:none;border:0;cursor:pointer;font:800 clamp(22px,calc(4*var(--vw)),40px) var(--display);letter-spacing:-.02em;color:#6b7280;padding:4px 0;min-height:44px}
 .chip:hover{color:var(--text)}
 .chip[aria-pressed="true"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
 .grid{display:grid;grid-auto-flow:dense;width:min(935px,100%);margin:0 auto}
@@ -74,12 +75,11 @@ nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
 .item .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 4px;height:26px;font:500 15px var(--display)}
 .item .meta span:last-child{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .item[hidden]{display:none}
-@media(max-width:640px){.grid{grid-template-columns:1fr !important;grid-auto-rows:auto !important}.item{grid-column:auto !important;grid-row:auto !important;height:360px}}
 
 /* About */
 #about{padding:40px 0 120px}
-.about-row{display:flex;gap:clamp(32px,7vw,96px);align-items:flex-start;flex-wrap:wrap}
-.about-row h2{flex:1 1 320px;font-size:clamp(40px,7vw,72px)}
+.about-row{display:flex;gap:clamp(32px,calc(7*var(--vw)),96px);align-items:flex-start;flex-wrap:wrap}
+.about-row h2{flex:1 1 320px;font-size:clamp(40px,calc(7*var(--vw)),72px)}
 .about-row .r{flex:1 1 340px;font-size:24px;line-height:1.6;color:var(--muted)}
 .about-row .r p{margin:0 0 20px}
 
@@ -88,8 +88,8 @@ nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
 #contact a:hover{color:var(--accent-ink);opacity:.7}
 .c-row{display:flex;gap:64px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .c-left{flex:1 1 520px;min-width:0}
-#contact h2{font-size:clamp(56px,11.9vw,172px);overflow-wrap:break-word}
-.c-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 35px;margin-top:32px;padding:14px 24px;max-width:770px;background:#FFE488;border-radius:14px;font:800 clamp(18px,2.4vw,34px) var(--display);letter-spacing:-.01em}
+#contact h2{font-size:clamp(56px,calc(11.9*var(--vw)),172px);overflow-wrap:break-word}
+.c-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 35px;margin-top:32px;padding:14px 24px;max-width:770px;background:#FFE488;border-radius:14px;font:800 clamp(18px,calc(2.4*var(--vw)),34px) var(--display);letter-spacing:-.01em}
 .c-social{display:flex;gap:40px;align-items:center;flex-wrap:wrap;margin-top:36px}
 .qr{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.4);border-radius:18px;padding:14px;width:394px;max-width:100%}
 .qr svg{width:104px;height:104px;flex:none}
@@ -108,7 +108,10 @@ nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
 .cbox .btn{background:var(--accent);color:var(--accent-ink);justify-content:center}
 .contact-foot{font-family:var(--mono);margin-top:64px;padding-top:24px;border-top:1px solid rgba(11,13,16,.25);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px}
 
-@media(max-width:760px){nav{display:none}.sticker{display:none}}
+/* ===== Three breakpoints: the full design is scaled, never rearranged =====
+   Desktop (1024px and wider) = 100%   |   Tablet and small displays (600-1023px) = 50%   |   Mobile (under 600px) = 25% */
+@media(max-width:1023px){body{zoom:.5}:root{--vw:14.4px;--inv:2}}
+@media(max-width:599px){body{zoom:.25}:root{--vw:14.4px;--inv:4}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
 </style>
 </head>
@@ -260,8 +263,7 @@ const loads = WORK.map(([file, title, cat]) => {
 /* Tetris packing: every photo gets a cell shaped like the photo (portrait or landscape),
    and the next photo goes wherever it leaves the smallest gap. */
 function layout(){
-  const W = grid.clientWidth, cols = 3;
-  if (W < 640){ grid.querySelectorAll('.item').forEach(i => { i.style.gridColumn = i.style.gridRow = ''; }); return; }
+  const W = grid.offsetWidth, cols = 3;
   const c = (W - GAP * (cols - 1)) / cols, r = Math.max(20, Math.round(c / 6));
   grid.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
   grid.style.gridAutoRows = r + 'px';
@@ -301,7 +303,7 @@ Promise.all(loads).then(apply);
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
 
 const lb = document.createElement('div');
-lb.innerHTML = `<div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" style="position:fixed;inset:0;z-index:50;background:rgba(5,6,8,.95);display:none;align-items:center;justify-content:center;padding:24px">
+lb.innerHTML = `<div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" style="zoom:var(--inv);position:fixed;inset:0;z-index:50;background:rgba(5,6,8,.95);display:none;align-items:center;justify-content:center;padding:24px">
 <button id="lbx" aria-label="Close" style="position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:50%;border:1px solid #3a3f47;background:#12161b;color:#f2efe6;font-size:22px;cursor:pointer">&times;</button>
 <button id="lbp" aria-label="Previous" style="position:absolute;left:20px;top:50%;width:48px;height:48px;border-radius:50%;border:1px solid #3a3f47;background:#12161b;color:#f2efe6;font-size:22px;cursor:pointer">&lsaquo;</button>
 <figure style="margin:0;max-width:min(1200px,100%);text-align:center"><img id="lbi" style="max-height:80vh;width:auto;margin:0 auto;border-radius:12px"><figcaption id="lbc" style="margin-top:16px;color:#b8b4a8;font-family:'JetBrains Mono',monospace;font-size:13px"></figcaption></figure>
