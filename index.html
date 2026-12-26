@@ -108,10 +108,50 @@ nav{display:flex;gap:32px;font-family:var(--mono);font-size:13px}
 .cbox .btn{background:var(--accent);color:var(--accent-ink);justify-content:center}
 .contact-foot{font-family:var(--mono);margin-top:64px;padding-top:24px;border-top:1px solid rgba(11,13,16,.25);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px}
 
-/* ===== Three breakpoints: the full design is scaled, never rearranged =====
-   Desktop (1024px and wider) = 100%   |   Tablet and small displays (600-1023px) = 50%   |   Mobile (under 600px) = 25% */
-@media(max-width:1023px){body{zoom:.5}:root{--vw:14.4px;--inv:2}}
-@media(max-width:599px){body{zoom:.25}:root{--vw:14.4px;--inv:4}}
+/* ===== Responsive breakpoints (100% readable scale, stacked layout) ===== */
+@media(max-width:900px){
+  .c-row{gap:40px}
+  .c-left{flex:1 1 100%}
+  .cbox{width:100%}
+}
+@media(max-width:599px){
+  header .wrap{height:64px;gap:12px}
+  .hero-emblem{width:42px;height:42px;font-size:20px}
+  nav{gap:14px;font-size:12px}
+  header .btn{min-height:44px;padding:0 16px;font-size:14px}
+
+  .hero{padding:36px 0 48px}
+  .hero h1{font-size:clamp(52px,18vw,96px)}
+  .hero h1.outline{-webkit-text-stroke:1.5px var(--text);padding-left:4%}
+  .sticker{width:84px;height:84px;padding:10px;top:24px;right:16px}
+  .hero-row{margin-top:28px;gap:20px}
+  .hero-row p{font-size:17px}
+  .cta{width:100%}
+  .cta .btn{flex:1 1 auto;justify-content:center}
+
+  #portfolio{padding:56px 0 72px}
+  .filters{gap:10px 20px;margin-bottom:28px}
+  .chip{font-size:22px}
+
+  #about{padding:24px 0 72px}
+  .about-row{gap:24px}
+  .about-row h2,.about-row .r{flex:1 1 100%}
+  .about-row h2{font-size:clamp(36px,10vw,48px)}
+  .about-row .r{font-size:18px;line-height:1.55}
+
+  #contact{border-radius:32px 32px 0 0;padding:56px 0 36px}
+  #contact h2{font-size:clamp(44px,12vw,64px)}
+  .c-links{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 18px;font-size:18px;word-break:break-word}
+  .c-social{gap:20px;margin-top:24px}
+  .qr{width:100%}
+  .qr svg{width:76px;height:76px}
+  .icons{width:100%;gap:16px;justify-content:flex-start}
+  .ic{flex:1;width:auto;height:92px}
+  .ic svg{width:44px;height:44px}
+  .cbox{padding:24px 20px;border-radius:20px}
+  .cbox textarea{height:180px}
+  .contact-foot{margin-top:40px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
 </style>
 </head>
@@ -263,14 +303,14 @@ const loads = WORK.map(([file, title, cat]) => {
 /* Tetris packing: every photo gets a cell shaped like the photo (portrait or landscape),
    and the next photo goes wherever it leaves the smallest gap. */
 function layout(){
-  const W = grid.offsetWidth, cols = 3;
+  const W = grid.offsetWidth, cols = W < 600 ? 1 : W < 900 ? 2 : 3;
   const c = (W - GAP * (cols - 1)) / cols, r = Math.max(20, Math.round(c / 6));
   grid.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
   grid.style.gridAutoRows = r + 'px';
   grid.style.gap = GAP + 'px';
   const items = [...grid.querySelectorAll('.item:not([hidden])')].map(it => {
     const ratio = +it.dataset.ratio || 1;
-    const w = ratio > 1.25 ? 2 : 1;
+    const w = Math.min(cols, ratio > 1.25 ? 2 : 1);
     const cellW = w * c + (w - 1) * GAP;
     const n = Math.max(3, Math.round((cellW / ratio + CAP + GAP) / (r + GAP)));
     return {it, w, n};
